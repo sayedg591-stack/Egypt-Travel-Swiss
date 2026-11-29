@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
-import { FiEdit2, FiEye, FiTrash2, FiUser, FiUsers } from "react-icons/fi";
+import { FiEdit2, FiEye, FiTrash2, FiUsers } from "react-icons/fi";
 import { TeamMemberApiItem } from "@/models/teamMember";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
+import SafeImage from "@/shared/components/SafeImage";
 
 interface TeamMembersTableProps {
   items: TeamMemberApiItem[];
@@ -73,20 +73,15 @@ export default function TeamMembersTable({
                 >
                   <td className="py-4 px-6">
                     <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-gray-100 border border-[#013E51]/10 shrink-0">
-                      {fullImageUrl ? (
-                        <Image
-                          src={fullImageUrl}
-                          alt={item.name}
-                          fill
-                          sizes="48px"
-                          className="object-cover object-top"
-                          unoptimized
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center text-gray-400">
-                          <FiUser className="w-5 h-5" />
-                        </div>
-                      )}
+                      <SafeImage
+                        src={fullImageUrl}
+                        alt={item.name}
+                        fill
+                        sizes="48px"
+                        className="object-cover object-top"
+                        unoptimized
+                        placeholderSize="xs"
+                      />
                     </div>
                   </td>
                   <td className="py-4 px-6 font-semibold text-[#013E51] text-sm sm:text-base">

@@ -14,6 +14,7 @@ import {
   useUpdateHeroImageMutation,
 } from "@/features/heroImages/useHeroImages";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
+import SafeImage from "@/shared/components/SafeImage";
 import AdminDrawer from "@/components/adminComp/Common/AdminDrawer";
 import LanguageFlag from "@/components/adminComp/Common/LanguageFlag";
 
@@ -185,10 +186,13 @@ export default function HeroImageFormDrawer({
             />
             {previewUrl ? (
               <div className="relative h-48 w-full">
-                <img
+                <SafeImage
                   src={previewUrl}
                   alt="Hero preview"
-                  className="w-full h-full object-cover"
+                  fill
+                  sizes="500px"
+                  className="object-cover"
+                  unoptimized
                 />
                 <div className="absolute inset-0 bg-black/35 opacity-0 hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-semibold gap-2">
                   <FiUploadCloud className="w-4 h-4" />
@@ -199,7 +203,7 @@ export default function HeroImageFormDrawer({
               <div className="py-10 px-4 text-center space-y-2">
                 <FiUploadCloud className="w-8 h-8 text-[#013E51]/40 mx-auto" />
                 <p className="text-xs font-semibold text-[#013E51]">
-                  Click to choose an image
+                  No Image — Click to choose an image
                 </p>
                 <p className="text-[11px] text-[#013E51]/50">
                   Recommended: landscape 1920x1080 or wider

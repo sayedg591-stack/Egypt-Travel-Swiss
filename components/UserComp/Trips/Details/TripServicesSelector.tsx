@@ -1,13 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { FiCheck, FiImage, FiChevronDown, FiChevronUp } from "react-icons/fi";
 import { ServiceApiItem } from "@/models/service";
 import { Dictionary } from "@/features/i18n/i18nConfig";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
-import NoImagePlaceholder from "@/components/UserComp/Common/NoImagePlaceholder";
+import SafeImage from "@/shared/components/SafeImage";
 
 interface TripServicesSelectorProps {
   services: ServiceApiItem[];
@@ -22,8 +21,6 @@ export default function TripServicesSelector({  services = [],
   dict,
 }: TripServicesSelectorProps) {
   const [expandedServiceId, setExpandedServiceId] = useState<number | null>(null);
-  const [thumbErrors, setThumbErrors] = useState<Record<number, boolean>>({});
-  const [galleryErrors, setGalleryErrors] = useState<Record<string, boolean>>({});
   const shouldReduce = useReducedMotion();
 
   if (!services || services.length === 0) return null;
@@ -52,8 +49,7 @@ export default function TripServicesSelector({  services = [],
           const isSelected = selectedServiceIds.includes(service.id);
           const isExpanded = expandedServiceId === service.id;
           const firstImg = service.images?.[0]?.imageUrl;
-          const hasThumb = Boolean(firstImg) && !thumbErrors[service.id];
-          const thumbSrc = firstImg ? resolveApiImageUrl(firstImg) : "";
+          const thumbSrc = resolveApiImageUrl(firstImg);
           const validImages = service.images && service.images.length > 0 ? service.images : [];
 
           return (
@@ -74,20 +70,14 @@ export default function TripServicesSelector({  services = [],
                   {/* Thumbnail & Gallery Toggle */}
                   <div className="flex flex-col items-center shrink-0">
                     <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-slate-100 border border-gray-200">
-                      {hasThumb ? (
-                        <Image
-                          src={thumbSrc}
-                          alt={service.name}
-                          fill
-                          sizes="80px"
-                          className="object-cover"
-                          onError={() =>
-                            setThumbErrors((prev) => ({ ...prev, [service.id]: true }))
-                          }
-                        />
-                      ) : (
-                        <NoImagePlaceholder className="absolute inset-0" />
-                      )}
+                      <SafeImage
+                        src={thumbSrc}
+                        alt={service.name}
+                        fill
+                        sizes="80px"
+                        className="object-cover"
+                        placeholderSize="xs"
+                      />
                     </div>
                     <button
                       type="button"
@@ -152,28 +142,20 @@ export default function TripServicesSelector({  services = [],
                       {validImages.length > 0 ? (
                         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 pt-1">
                           {validImages.map((img, idx) => {
-                            const galleryKey = `${service.id}-${img.id ?? idx}`;
-                            const hasGalleryImg = Boolean(img.imageUrl) && !galleryErrors[galleryKey];
-                            const gallerySrc = img.imageUrl ? resolveApiImageUrl(img.imageUrl) : "";
+                            const gallerySrc = resolveApiImageUrl(img.imageUrl);
                             return (
                               <div
                                 key={img.id || idx}
                                 className="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-white border border-[#E8B34A]/30 shadow-2xs group"
                               >
-                                {hasGalleryImg ? (
-                                  <Image
-                                    src={gallerySrc}
-                                    alt={`${service.name} ${idx + 1}`}
-                                    fill
-                                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 200px"
-                                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                                    onError={() =>
-                                      setGalleryErrors((prev) => ({ ...prev, [galleryKey]: true }))
-                                    }
-                                  />
-                                ) : (
-                                  <NoImagePlaceholder className="absolute inset-0" />
-                                )}
+                                <SafeImage
+                                  src={gallerySrc}
+                                  alt={`${service.name} ${idx + 1}`}
+                                  fill
+                                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 200px"
+                                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                  placeholderSize="sm"
+                                />
                               </div>
                             );
                           })}

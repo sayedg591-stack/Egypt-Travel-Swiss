@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
-import { FiCheckSquare, FiLayers, FiSquare } from "react-icons/fi";
+import { FiCheckSquare, FiSquare } from "react-icons/fi";
 import { ServiceApiItem } from "@/models/service";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
+import SafeImage from "@/shared/components/SafeImage";
 
 interface TripServiceSelectCardProps {
   service: ServiceApiItem;
@@ -42,20 +42,15 @@ export default function TripServiceSelectCard({
         </button>
 
         <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-gray-100 border border-[#013E51]/10 shrink-0">
-          {fullUrl ? (
-            <Image
-              src={fullUrl}
-              alt={service.name}
-              fill
-              sizes="48px"
-              className="object-cover"
-              unoptimized
-            />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center text-gray-400">
-              <FiLayers className="w-5 h-5" />
-            </div>
-          )}
+          <SafeImage
+            src={fullUrl}
+            alt={service.name}
+            fill
+            sizes="48px"
+            className="object-cover"
+            unoptimized
+            placeholderSize="xs"
+          />
         </div>
 
         <div className="min-w-0 space-y-0.5">

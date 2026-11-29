@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import {
   FiArrowLeft,
   FiArrowRight,
@@ -11,6 +10,7 @@ import {
 } from "react-icons/fi";
 import { HotelImageApiItem } from "@/models/hotel";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
+import SafeImage from "@/shared/components/SafeImage";
 
 interface HotelImageCardProps {
   img: HotelImageApiItem;
@@ -48,12 +48,14 @@ export default function HotelImageCard({
     >
       {/* Photo Thumbnail */}
       <div className="relative aspect-[4/3] bg-gray-100 overflow-hidden">
-        <Image
+        <SafeImage
           src={fullUrl}
           alt={`Hotel photo #${img.id}`}
           fill
+          sizes="(max-width: 640px) 50vw, 33vw"
           className="object-cover"
           unoptimized
+          placeholderSize="sm"
         />
 
         {/* Primary Badge */}

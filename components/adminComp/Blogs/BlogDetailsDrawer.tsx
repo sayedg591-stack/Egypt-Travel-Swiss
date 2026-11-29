@@ -1,15 +1,14 @@
 import { useState } from "react";
-import Image from "next/image";
 import {
   FiX,
   FiEdit2,
   FiLayers,
   FiTrash2,
   FiUpload,
-  FiImage,
 } from "react-icons/fi";
 import { toast } from "sonner";
 import { useModalDismiss } from "@/shared/utils/useModalDismiss";
+import SafeImage from "@/shared/components/SafeImage";
 import { BlogApiItem, BlogLocalizedText } from "@/models/blog";
 import {
   useBlogDetailQuery,
@@ -155,20 +154,14 @@ export default function BlogDetailsDrawer({
             {/* Cover Image & Upload */}
             <div className="space-y-2">
               <div className="relative w-full h-56 rounded-2xl overflow-hidden bg-gray-100 border border-gray-200 flex items-center justify-center">
-                {coverUrl ? (
-                  <Image
-                    src={coverUrl}
-                    alt={activeBlog.title}
-                    fill
-                    sizes="600px"
-                    className="object-cover"
-                  />
-                ) : (
-                  <div className="text-center text-gray-400">
-                    <FiImage className="w-10 h-10 mx-auto mb-1 opacity-50" />
-                    <span className="text-xs font-semibold">No cover image uploaded</span>
-                  </div>
-                )}
+                <SafeImage
+                  src={coverUrl}
+                  alt={activeBlog.title}
+                  fill
+                  sizes="600px"
+                  className="object-cover"
+                  unoptimized
+                />
               </div>
 
               <div className="flex items-center justify-end gap-2">
@@ -247,12 +240,13 @@ export default function BlogDetailsDrawer({
 
                         {secImgUrl && (
                           <div className="relative w-full h-44 rounded-xl overflow-hidden bg-gray-100 border border-gray-200">
-                            <Image
+                            <SafeImage
                               src={secImgUrl}
                               alt={section.title}
                               fill
                               sizes="500px"
                               className="object-cover"
+                              unoptimized
                             />
                           </div>
                         )}

@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FaMapMarkerAlt } from "react-icons/fa";
@@ -11,7 +10,7 @@ import { toast } from "sonner";
 import { TripApiItem } from "@/models/trip";
 import { useCartStore } from "@/features/cart/useCartStore";
 import { buildTripDetailsPath } from "@/shared/utils/slugify";
-import NoImagePlaceholder from "@/components/UserComp/Common/NoImagePlaceholder";
+import SafeImage from "@/shared/components/SafeImage";
 
 const EASING = [0.22, 1, 0.36, 1] as const;
 
@@ -48,7 +47,6 @@ export default function BestTripCard({
 }: BestTripCardProps) {
   const t = dict.homePage.bestTrips;
   const router = useRouter();
-  const [imgError, setImgError] = React.useState(false);
   const addTrip = useCartStore((state) => state.addTrip);
   const detailsPath = buildTripDetailsPath(locale, trip.id, trip.name);
 
@@ -93,18 +91,14 @@ export default function BestTripCard({
             </span>
           )}
 
-          {trip.imageUrl && !imgError ? (
-            <Image
-              src={trip.imageUrl}
-              alt={trip.name}
-              fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-106"
-              onError={() => setImgError(true)}
-            />
-          ) : (
-            <NoImagePlaceholder className="absolute inset-0" label={t.noImage || "No Image"} />
-          )}
+          <SafeImage
+            src={trip.imageUrl}
+            alt={trip.name}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-106"
+            placeholderLabel={t.noImage || "No Image"}
+          />
         </Link>
 
         {/* Card Information */}

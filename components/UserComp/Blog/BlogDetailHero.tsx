@@ -1,11 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { FiArrowLeft } from "react-icons/fi";
 import { BlogApiItem } from "@/models/blog";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
-import NoImagePlaceholder from "@/components/UserComp/Common/NoImagePlaceholder";
+import SafeImage from "@/shared/components/SafeImage";
 
 interface BlogDetailHeroProps {
   blog: BlogApiItem;
@@ -53,18 +52,14 @@ export default function BlogDetailHero({
 
       {/* Contained Featured Cover Image */}
       <div className="relative w-full h-[240px] sm:h-[360px] md:h-[440px] rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm bg-slate-100">
-        {imageSrc ? (
-          <Image
-            src={imageSrc}
-            alt={blog.title}
-            fill
-            priority
-            sizes="(max-width: 860px) 100vw, 860px"
-            className="object-cover object-center"
-          />
-        ) : (
-          <NoImagePlaceholder className="absolute inset-0" />
-        )}
+        <SafeImage
+          src={imageSrc}
+          alt={blog.title}
+          fill
+          priority
+          sizes="(max-width: 860px) 100vw, 860px"
+          className="object-cover object-center"
+        />
       </div>
     </header>
   );

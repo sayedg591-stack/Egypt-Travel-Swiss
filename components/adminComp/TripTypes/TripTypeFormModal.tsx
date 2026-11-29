@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import { FiUploadCloud, FiCheck, FiLoader } from "react-icons/fi";
 import { toast } from "sonner";
 import {
@@ -17,6 +16,7 @@ import {
 import AdminDrawer from "@/components/adminComp/Common/AdminDrawer";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import { extractErrorMessage } from "@/shared/utils/errorHandler";
+import SafeImage from "@/shared/components/SafeImage";
 
 interface TripTypeFormModalProps {
   isOpen: boolean;
@@ -240,11 +240,15 @@ export default function TripTypeFormModal({
             </label>
             <div className="flex items-center gap-4 p-4 rounded-2xl border border-[#013E51]/10 bg-[#FAF7F2]/40">
               <div className="relative w-24 h-24 rounded-2xl overflow-hidden bg-white border border-[#013E51]/15 shrink-0 flex items-center justify-center">
-                {previewUrl ? (
-                  <Image src={previewUrl} alt="Preview" fill sizes="96px" className="object-cover" unoptimized />
-                ) : (
-                  <FiUploadCloud className="w-8 h-8 text-[#013E51]/40" />
-                )}
+                <SafeImage
+                  src={previewUrl}
+                  alt="Preview"
+                  fill
+                  sizes="96px"
+                  className="object-cover"
+                  unoptimized
+                  placeholderSize="xs"
+                />
               </div>
               <div className="flex-1">
                 <input type="file" accept="image/*" id="triptype-image-upload" onChange={handleFileChange} className="hidden" />

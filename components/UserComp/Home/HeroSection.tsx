@@ -1,17 +1,16 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { HeroImageItem } from "@/models/heroImage";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
+import SafeImage from "@/shared/components/SafeImage";
 import HeroSearchBar from "./HeroSearchBar";
 
 const BRAND_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-const FALLBACK_HERO_IMAGE = "/home/hero/Hero.png";
 const AUTO_SLIDE_MS = 5000;
 
 interface HeroSectionProps {
@@ -32,7 +31,7 @@ export default function HeroSection({
       return [
         {
           id: "default-hero",
-          imageUrl: FALLBACK_HERO_IMAGE,
+          imageUrl: "",
           title: "",
           description: "",
         },
@@ -40,7 +39,7 @@ export default function HeroSection({
     }
     return initialHeroImages.map((item) => ({
       id: item.id,
-      imageUrl: resolveApiImageUrl(item.imageUrl) || FALLBACK_HERO_IMAGE,
+      imageUrl: resolveApiImageUrl(item.imageUrl),
       title: item.title?.trim() || "",
       description: item.description?.trim() || "",
     }));
@@ -127,13 +126,15 @@ export default function HeroSection({
             transition={{ duration: 0.85, ease: "easeOut" }}
             className="absolute inset-0"
           >
-            <Image
+            <SafeImage
               src={currentSlide.imageUrl}
               alt={currentSlide.title || "Discover the Beauty of Egypt"}
               fill
               priority
               sizes="100vw"
               className="object-cover object-center"
+              placeholderVariant="dark"
+              placeholderSize="lg"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#01232e]/65 via-[#01232e]/30 to-transparent" />
           </motion.div>

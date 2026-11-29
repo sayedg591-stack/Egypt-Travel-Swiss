@@ -1,7 +1,7 @@
-import Image from "next/image";
-import { FiTrash2, FiUpload, FiImage, FiCopy } from "react-icons/fi";
+import { FiTrash2, FiUpload, FiCopy } from "react-icons/fi";
 import { BlogLocalizedText } from "@/models/blog";
 import LanguageFlag from "@/components/adminComp/Common/LanguageFlag";
+import SafeImage from "@/shared/components/SafeImage";
 import { BLOG_LANGUAGES, resolveBlogImageUrl } from "./blogHelpers";
 
 export interface BlogSectionDraft {
@@ -94,17 +94,15 @@ export default function BlogSectionFormCard({
         </label>
         <div className="flex items-center gap-3">
           <div className="relative w-16 h-16 rounded-xl overflow-hidden bg-white border border-gray-200 flex items-center justify-center shrink-0">
-            {previewUrl ? (
-              <Image
-                src={previewUrl}
-                alt={section.title.en || "Section"}
-                fill
-                sizes="64px"
-                className="object-cover"
-              />
-            ) : (
-              <FiImage className="w-6 h-6 text-gray-300" />
-            )}
+            <SafeImage
+              src={previewUrl}
+              alt={section.title.en || "Section"}
+              fill
+              sizes="64px"
+              className="object-cover"
+              unoptimized
+              placeholderSize="xs"
+            />
           </div>
 
           <div className="flex flex-wrap items-center gap-2">

@@ -1,16 +1,15 @@
 "use client";
 
-import Image from "next/image";
 import {
   FiArrowLeft,
   FiArrowRight,
   FiCheck,
-  FiImage,
   FiLoader,
   FiTrash2,
 } from "react-icons/fi";
 import { DivingCourseImageApiItem } from "@/models/divingCourse";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
+import SafeImage from "@/shared/components/SafeImage";
 
 interface DivingCourseImageCardProps {
   img: DivingCourseImageApiItem;
@@ -44,19 +43,15 @@ export default function DivingCourseImageCard({
       }`}
     >
       <div className="relative aspect-[4/3] bg-gray-100 overflow-hidden">
-        {fullUrl ? (
-          <Image
-            src={fullUrl}
-            alt={`Course photo #${img.id}`}
-            fill
-            className="object-cover"
-            unoptimized
-          />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center text-gray-400">
-            <FiImage className="w-6 h-6" />
-          </div>
-        )}
+        <SafeImage
+          src={fullUrl}
+          alt={`Course photo #${img.id}`}
+          fill
+          sizes="(max-width: 640px) 50vw, 33vw"
+          className="object-cover"
+          unoptimized
+          placeholderSize="sm"
+        />
 
         {isCover && (
           <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-[#013E51] text-[#E8B34A] text-[10px] font-bold uppercase tracking-wider shadow-sm flex items-center gap-1">

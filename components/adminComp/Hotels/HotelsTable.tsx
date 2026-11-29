@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { FiEdit2, FiImage, FiList, FiPackage, FiStar, FiTrash2 } from "react-icons/fi";
 import { HotelApiItem } from "@/models/hotel";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
+import SafeImage from "@/shared/components/SafeImage";
 
 interface HotelsTableProps {
   items: HotelApiItem[];
@@ -89,19 +89,15 @@ export default function HotelsTable({
                         title="Click to manage resort photos"
                         className="w-12 h-12 rounded-xl bg-gray-100 overflow-hidden relative shrink-0 border border-gray-200 flex items-center justify-center cursor-pointer hover:ring-2 hover:ring-[#013E51]/30 transition group"
                       >
-                        {validImgUrl ? (
-                          <Image
-                            src={validImgUrl}
-                            alt={hotel.name}
-                            fill
-                            className="object-cover group-hover:scale-105 transition-transform"
-                            unoptimized
-                          />
-                        ) : (
-                          <span className="font-bold text-xs text-gray-400 group-hover:text-[#013E51]">
-                            {hotel.name?.slice(0, 2).toUpperCase() || "HT"}
-                          </span>
-                        )}
+                        <SafeImage
+                          src={validImgUrl}
+                          alt={hotel.name}
+                          fill
+                          sizes="56px"
+                          className="object-cover group-hover:scale-105 transition-transform"
+                          unoptimized
+                          placeholderSize="xs"
+                        />
                       </button>
                       <div>
                         <h4 className="font-bold text-[#013E51] text-xs sm:text-sm line-clamp-1">

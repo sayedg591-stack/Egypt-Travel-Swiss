@@ -1,14 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Image from "next/image";
+import { useEffect } from "react";
 import Link from "next/link";
 import { FaMapMarkerAlt } from "react-icons/fa";
 import { FiTrash2, FiCalendar, FiPlus, FiMinus, FiTruck, FiCheck, FiAlertCircle } from "react-icons/fi";
 import { CartTripItem } from "@/models/cart";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { buildTripDetailsPath } from "@/shared/utils/slugify";
-import NoImagePlaceholder from "@/components/UserComp/Common/NoImagePlaceholder";
+import SafeImage from "@/shared/components/SafeImage";
 import { calculateTripItemSubtotal } from "@/shared/utils/cartPricing";
 import { useMatchPrivateVehicleTransfersQuery } from "@/features/privateVehicles/usePrivateVehicleTransfers";
 import { useCartStore } from "@/features/cart/useCartStore";
@@ -37,7 +36,6 @@ export default function CartItemCard({
   const { locale, dictionary } = useLocale();
   const t = dictionary.cartPage;
   const updateTransferPricing = useCartStore((s) => s.updateTransferPricing);
-  const [imgSrc, setImgSrc] = useState(item.imageUrl || "");
 
   const isOnContact = (item.adultPrice || 0) <= 0;
   const isPrivate = item.categoryLabel === "Private";
@@ -77,18 +75,13 @@ export default function CartItemCard({
           {item.tripTypeName}
         </span>
 
-        {imgSrc ? (
-          <Image
-            src={imgSrc}
-            alt={item.name}
-            fill
-            sizes="(max-width: 768px) 100vw, 240px"
-            className="object-cover"
-            onError={() => setImgSrc("")}
-          />
-        ) : (
-          <NoImagePlaceholder className="absolute inset-0" />
-        )}
+        <SafeImage
+          src={item.imageUrl}
+          alt={item.name}
+          fill
+          sizes="(max-width: 768px) 100vw, 240px"
+          className="object-cover"
+        />
       </div>
 
       {/* Main Details */}

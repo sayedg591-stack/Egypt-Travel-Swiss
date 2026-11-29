@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
-import { FiCheck, FiEdit2, FiLoader, FiUser } from "react-icons/fi";
+import { FiCheck, FiEdit2, FiLoader } from "react-icons/fi";
 import { toast } from "sonner";
 import { TeamMemberApiItem } from "@/models/teamMember";
 import {
@@ -13,6 +12,7 @@ import {
 import AdminDrawer from "@/components/adminComp/Common/AdminDrawer";
 import TeamMemberPhotoUpload from "./TeamMemberPhotoUpload";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
+import SafeImage from "@/shared/components/SafeImage";
 
 interface TeamMemberFormDrawerProps {
   isOpen: boolean;
@@ -212,18 +212,15 @@ export default function TeamMemberFormDrawer({
         <div className="space-y-6">
           <div className="p-6 rounded-2xl bg-[#FAF7F2]/60 border border-[#013E51]/10 flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
             <div className="relative w-28 h-28 rounded-2xl overflow-hidden bg-white border border-[#013E51]/15 shrink-0 flex items-center justify-center shadow-xs">
-              {fullImageUrl ? (
-                <Image
-                  src={fullImageUrl}
-                  alt={currentItem.name}
-                  fill
-                  sizes="112px"
-                  className="object-cover object-top"
-                  unoptimized
-                />
-              ) : (
-                <FiUser className="w-10 h-10 text-gray-400" />
-              )}
+              <SafeImage
+                src={fullImageUrl}
+                alt={currentItem.name}
+                fill
+                sizes="112px"
+                className="object-cover object-top"
+                unoptimized
+                placeholderSize="xs"
+              />
             </div>
             <div className="space-y-1">
               <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#013E51]/10 text-[#013E51]">

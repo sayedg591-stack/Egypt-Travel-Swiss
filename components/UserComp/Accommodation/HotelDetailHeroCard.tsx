@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { FaMapMarkerAlt, FaStar, FaCamera } from "react-icons/fa";
@@ -10,7 +9,7 @@ import { HotelApiItem } from "@/models/hotel";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import HotelImageViewerModal from "./HotelImageViewerModal";
-import NoImagePlaceholder from "@/components/UserComp/Common/NoImagePlaceholder";
+import SafeImage from "@/shared/components/SafeImage";
 
 interface HotelDetailHeroCardProps {
   hotel: HotelApiItem;
@@ -133,18 +132,14 @@ export default function HotelDetailHeroCard({
                   transition={{ duration: 0.25 }}
                   className="relative w-full h-full"
                 >
-                  {activeImage ? (
-                    <Image
-                      src={activeImage}
-                      alt={`${hotel.name} featured image`}
-                      fill
-                      priority
-                      sizes="(max-width: 1024px) 100vw, 66vw"
-                      className="object-cover object-center transition-transform duration-500 group-hover:scale-102"
-                    />
-                  ) : (
-                    <NoImagePlaceholder className="absolute inset-0" />
-                  )}
+                  <SafeImage
+                    src={activeImage}
+                    alt={`${hotel.name} featured image`}
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 66vw"
+                    className="object-cover object-center transition-transform duration-500 group-hover:scale-102"
+                  />
                 </motion.div>
               </AnimatePresence>
 
@@ -185,33 +180,25 @@ export default function HotelDetailHeroCard({
                 onClick={() => images.length > 0 && openViewerAt((heroIndex + 1) % images.length)}
                 className="relative rounded-2xl overflow-hidden bg-slate-100 cursor-pointer group shadow-xs"
               >
-                {secondaryImageTop ? (
-                  <Image
-                    src={secondaryImageTop}
-                    alt={`${hotel.name} preview top`}
-                    fill
-                    sizes="33vw"
-                    className="object-cover object-center transition-transform duration-500 group-hover:scale-102"
-                  />
-                ) : (
-                  <NoImagePlaceholder className="absolute inset-0" />
-                )}
+                <SafeImage
+                  src={secondaryImageTop}
+                  alt={`${hotel.name} preview top`}
+                  fill
+                  sizes="33vw"
+                  className="object-cover object-center transition-transform duration-500 group-hover:scale-102"
+                />
               </div>
               <div
                 onClick={() => images.length > 0 && openViewerAt((heroIndex + 2) % images.length)}
                 className="relative rounded-2xl overflow-hidden bg-slate-100 cursor-pointer group shadow-xs"
               >
-                {secondaryImageBottom ? (
-                  <Image
-                    src={secondaryImageBottom}
-                    alt={`${hotel.name} preview bottom`}
-                    fill
-                    sizes="33vw"
-                    className="object-cover object-center transition-transform duration-500 group-hover:scale-102"
-                  />
-                ) : (
-                  <NoImagePlaceholder className="absolute inset-0" />
-                )}
+                <SafeImage
+                  src={secondaryImageBottom}
+                  alt={`${hotel.name} preview bottom`}
+                  fill
+                  sizes="33vw"
+                  className="object-cover object-center transition-transform duration-500 group-hover:scale-102"
+                />
               </div>
             </div>
           </div>
@@ -232,12 +219,13 @@ export default function HotelDetailHeroCard({
                   }`}
                   aria-label={`View photo ${idx + 1}`}
                 >
-                  <Image
+                  <SafeImage
                     src={src}
                     alt={`${hotel.name} thumbnail ${idx + 1}`}
                     fill
                     sizes="120px"
                     className="object-cover"
+                    placeholderSize="xs"
                   />
                 </button>
               ))}

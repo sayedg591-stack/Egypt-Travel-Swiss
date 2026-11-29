@@ -1,11 +1,12 @@
 import { API_BASE_URL } from "@/clientApi/apiConfig";
 
-export const DEFAULT_TRIP_IMAGE = "/Trips/heroTrips.png";
+const INVALID_IMAGE_TOKENS = new Set(["null", "undefined", "#", "none", "n/a"]);
 
 export function resolveApiImageUrl(imageUrl?: string | null): string {
-  if (!imageUrl || imageUrl.trim() === "") return "";
+  if (!imageUrl || typeof imageUrl !== "string") return "";
 
   const trimmed = imageUrl.trim();
+  if (!trimmed || INVALID_IMAGE_TOKENS.has(trimmed.toLowerCase())) return "";
 
   if (
     trimmed.startsWith("http://") ||
@@ -44,6 +45,8 @@ export async function urlToFile(
 ): Promise<File | null> {
   try {
     const fullUrl = resolveApiImageUrl(imageUrl);
+    if (!fullUrl) return null;
+
     const response = await fetch(fullUrl);
     if (!response.ok) return null;
 

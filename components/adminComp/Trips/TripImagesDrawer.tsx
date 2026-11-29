@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Image from "next/image";
 import {
   FiUploadCloud,
   FiTrash2,
@@ -20,6 +19,7 @@ import {
 import AdminDrawer from "@/components/adminComp/Common/AdminDrawer";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import { extractErrorMessage } from "@/shared/utils/errorHandler";
+import SafeImage from "@/shared/components/SafeImage";
 
 interface TripImagesDrawerProps {
   isOpen: boolean;
@@ -201,20 +201,15 @@ export default function TripImagesDrawer({
                   }`}
                 >
                   <div className="relative aspect-4/3 w-full bg-gray-100">
-                    {fullUrl ? (
-                      <Image
-                        src={fullUrl}
-                        alt="Trip Photo"
-                        fill
-                        sizes="(max-width: 640px) 50vw, 33vw"
-                        className="object-cover"
-                        unoptimized
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-gray-400">
-                        <FiImage className="w-6 h-6" />
-                      </div>
-                    )}
+                    <SafeImage
+                      src={fullUrl}
+                      alt="Trip Photo"
+                      fill
+                      sizes="(max-width: 640px) 50vw, 33vw"
+                      className="object-cover"
+                      unoptimized
+                      placeholderSize="sm"
+                    />
 
                     {img.isPrimary && (
                       <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#E8B34A] text-[#013E51] shadow-xs flex items-center gap-1">

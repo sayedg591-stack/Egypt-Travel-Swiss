@@ -1,11 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { FiChevronLeft, FiChevronRight, FiCamera, FiX } from "react-icons/fi";
 import { TripImageApiItem } from "@/models/trip";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
-import NoImagePlaceholder from "@/components/UserComp/Common/NoImagePlaceholder";
+import SafeImage from "@/shared/components/SafeImage";
 
 interface TripGalleryCardProps {
   images: TripImageApiItem[];
@@ -43,18 +42,14 @@ export default function TripGalleryCard({
         onClick={() => hasImages && setIsLightboxOpen(true)}
         className={`group relative w-full aspect-[16/10] sm:aspect-[16/9.5] rounded-[20px] overflow-hidden bg-slate-100 select-none ${hasImages ? "cursor-pointer" : ""}`}
       >
-        {activeSrc ? (
-          <Image
-            src={activeSrc}
-            alt={tripName}
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 65vw"
-            className="object-cover object-center transition-transform duration-500 group-hover:scale-102"
-          />
-        ) : (
-          <NoImagePlaceholder className="absolute inset-0" />
-        )}
+        <SafeImage
+          src={activeSrc}
+          alt={tripName}
+          fill
+          priority
+          sizes="(max-width: 1024px) 100vw, 65vw"
+          className="object-cover object-center transition-transform duration-500 group-hover:scale-102"
+        />
 
         {/* Category / Featured Ribbon */}
         <div className="absolute top-4 left-4 z-10">
@@ -111,12 +106,13 @@ export default function TripGalleryCard({
                     : "border-transparent opacity-75 hover:opacity-100"
                 }`}
               >
-                <Image
+                <SafeImage
                   src={thumbUrl}
                   alt={`${tripName} thumbnail ${idx + 1}`}
                   fill
                   sizes="120px"
                   className="object-cover"
+                  placeholderSize="xs"
                 />
               </button>
             );
@@ -141,12 +137,14 @@ export default function TripGalleryCard({
           </button>
 
           <div className="relative w-full max-w-5xl aspect-[16/10] max-h-[85vh]">
-            <Image
+            <SafeImage
               src={activeSrc}
               alt={tripName}
               fill
               sizes="100vw"
               className="object-contain"
+              placeholderVariant="dark"
+              placeholderSize="lg"
             />
           </div>
 

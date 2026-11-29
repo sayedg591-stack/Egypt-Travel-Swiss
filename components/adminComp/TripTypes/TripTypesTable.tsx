@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { FiEdit2, FiImage, FiTrash2, FiTag } from "react-icons/fi";
 import { TripTypeItem } from "@/models/tripType";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
+import SafeImage from "@/shared/components/SafeImage";
 
 interface TripTypesTableProps {
   items: TripTypeItem[];
@@ -75,20 +75,15 @@ export default function TripTypesTable({
                   </td>
                   <td className="py-4 px-6">
                     <div className="relative w-14 h-14 rounded-xl overflow-hidden bg-gray-100 border border-[#013E51]/10 shrink-0">
-                      {fullImageUrl ? (
-                        <Image
-                          src={fullImageUrl}
-                          alt={item.name}
-                          fill
-                          sizes="56px"
-                          className="object-cover"
-                          unoptimized
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center text-gray-400">
-                          <FiImage className="w-5 h-5" />
-                        </div>
-                      )}
+                      <SafeImage
+                        src={fullImageUrl}
+                        alt={item.name}
+                        fill
+                        sizes="56px"
+                        className="object-cover"
+                        unoptimized
+                        placeholderSize="xs"
+                      />
                     </div>
                   </td>
                   <td className="py-4 px-6">

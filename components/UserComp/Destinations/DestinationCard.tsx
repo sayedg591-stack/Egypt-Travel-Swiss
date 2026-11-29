@@ -1,13 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { FiArrowRight } from "react-icons/fi";
 import { DestinationApiItem } from "@/models/destination";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
-import NoImagePlaceholder from "@/components/UserComp/Common/NoImagePlaceholder";
+import SafeImage from "@/shared/components/SafeImage";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -46,17 +45,15 @@ export default function DestinationCard({ destination, index = 0 }: DestinationC
         className="group relative block w-full aspect-[1.05/1] sm:aspect-square rounded-[12px] sm:rounded-[12px] lg:rounded-[12px] overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1.5 bg-[#013E51]"
       >
         {/* Background Image */}
-        {imageSrc ? (
-          <Image
-            src={imageSrc}
-            alt={destination.name}
-            fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-106"
-          />
-        ) : (
-          <NoImagePlaceholder className="absolute inset-0 bg-[#013E51] [&_span]:text-white/60" />
-        )}
+        <SafeImage
+          src={imageSrc}
+          alt={destination.name}
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-106"
+          placeholderVariant="dark"
+          placeholderClassName="bg-[#013E51]"
+        />
 
         {/* Dark gradient overlay for text readability */}
         <div

@@ -1,6 +1,6 @@
-import Image from "next/image";
-import { FiEye, FiEdit2, FiTrash2, FiLayers, FiImage } from "react-icons/fi";
+import { FiEye, FiEdit2, FiTrash2, FiLayers } from "react-icons/fi";
 import { BlogApiItem } from "@/models/blog";
+import SafeImage from "@/shared/components/SafeImage";
 import { resolveBlogImageUrl, truncateText } from "./blogHelpers";
 
 interface BlogsTableProps {
@@ -64,17 +64,15 @@ export default function BlogsTable({
                   <td className="py-3.5 px-4">
                     <div className="flex items-center gap-3">
                       <div className="relative w-14 h-14 rounded-xl overflow-hidden bg-gray-100 shrink-0 border border-gray-200 flex items-center justify-center">
-                        {coverUrl ? (
-                          <Image
-                            src={coverUrl}
-                            alt={blog.title}
-                            fill
-                            sizes="56px"
-                            className="object-cover"
-                          />
-                        ) : (
-                          <FiImage className="w-5 h-5 text-gray-400" />
-                        )}
+                        <SafeImage
+                          src={coverUrl}
+                          alt={blog.title}
+                          fill
+                          sizes="56px"
+                          className="object-cover"
+                          unoptimized
+                          placeholderSize="xs"
+                        />
                       </div>
                       <div className="space-y-0.5 max-w-[240px]">
                         <span className="font-mono text-[10px] text-gray-400 font-bold block">

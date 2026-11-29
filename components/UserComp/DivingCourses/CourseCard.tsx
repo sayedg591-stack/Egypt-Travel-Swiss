@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
@@ -9,7 +8,7 @@ import { DivingCourseApiItem } from "@/models/divingCourse";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import { buildDivingCourseDetailsPath } from "@/shared/utils/slugify";
-import NoImagePlaceholder from "@/components/UserComp/Common/NoImagePlaceholder";
+import SafeImage from "@/shared/components/SafeImage";
 
 interface CourseCardProps {
   course: DivingCourseApiItem;
@@ -79,17 +78,13 @@ export default function CourseCard({ course, index = 0 }: CourseCardProps) {
     >
       {/* Course Image & Top Badges */}
       <div className="relative h-56 sm:h-64 w-full overflow-hidden bg-slate-100">
-        {imageSrc ? (
-          <Image
-            src={imageSrc}
-            alt={course.name}
-            fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover group-hover:scale-105 transition-transform duration-500"
-          />
-        ) : (
-          <NoImagePlaceholder className="absolute inset-0" />
-        )}
+        <SafeImage
+          src={imageSrc}
+          alt={course.name}
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="object-cover group-hover:scale-105 transition-transform duration-500"
+        />
 
         
 

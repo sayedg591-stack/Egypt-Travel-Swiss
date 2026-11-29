@@ -1,7 +1,5 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
@@ -14,7 +12,7 @@ import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import { buildTripDetailsPath } from "@/shared/utils/slugify";
 import { useCartStore } from "@/features/cart/useCartStore";
 import TripRatingBadge from "./TripRatingBadge";
-import NoImagePlaceholder from "@/components/UserComp/Common/NoImagePlaceholder";
+import SafeImage from "@/shared/components/SafeImage";
 
 interface TripCardProps {
   trip: TripApiItem;
@@ -38,15 +36,13 @@ export default function TripCard({ trip, index = 0 }: TripCardProps) {
   const router = useRouter();
   const shouldReduce = useReducedMotion();
   const addTrip = useCartStore((state) => state.addTrip);
-  const [imgError, setImgError] = useState(false);
 
   const primaryImageRaw =
     trip.images?.find((img) => img.isPrimary)?.imageUrl ||
     trip.images?.[0]?.imageUrl ||
-    trip.destinationInfo?.imageUrl ||
     "";
 
-  const imageUrl = primaryImageRaw ? resolveApiImageUrl(primaryImageRaw) : "";
+  const imageUrl = resolveApiImageUrl(primaryImageRaw);
 
   const destinationName =
     trip.destination || trip.destinationInfo?.name || "Hurghada";
@@ -103,18 +99,13 @@ export default function TripCard({ trip, index = 0 }: TripCardProps) {
             {tripTypeName}
           </span>
 
-          {imageUrl && !imgError ? (
-            <Image
-              src={imageUrl}
-              alt={trip.name}
-              fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              className="object-cover transition-transform duration-700 ease-out group-hover:scale-106"
-              onError={() => setImgError(true)}
-            />
-          ) : (
-            <NoImagePlaceholder className="absolute inset-0" />
-          )}
+          <SafeImage
+            src={imageUrl}
+            alt={trip.name}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-106"
+          />
         </Link>
 
         {/* Card Information */}

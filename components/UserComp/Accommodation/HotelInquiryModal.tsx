@@ -2,14 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
 import { FiX, FiCalendar, FiUsers, FiCheck } from "react-icons/fi";
 import { toast } from "sonner";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { useCreateHotelBookingMutation } from "@/features/hotels/useHotelBookings";
 import { HotelApiItem } from "@/models/hotel";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
-import NoImagePlaceholder from "@/components/UserComp/Common/NoImagePlaceholder";
+import SafeImage from "@/shared/components/SafeImage";
 
 interface HotelInquiryModalProps {
   hotel: HotelApiItem | null;
@@ -115,16 +114,13 @@ export default function HotelInquiryModal({
       >
         {/* Header Preview */}
         <div className="relative w-full h-36 bg-slate-100 overflow-hidden">
-          {imageSrc ? (
-            <Image
-              src={imageSrc}
-              alt={hotel.name}
-              fill
-              className="object-cover"
-            />
-          ) : (
-            <NoImagePlaceholder className="absolute inset-0" />
-          )}
+          <SafeImage
+            src={imageSrc}
+            alt={hotel.name}
+            fill
+            sizes="512px"
+            className="object-cover"
+          />
           <div className="absolute inset-0 bg-gradient-to-t from-[#013E51] via-[#013E51]/60 to-transparent" />
           <button
             type="button"

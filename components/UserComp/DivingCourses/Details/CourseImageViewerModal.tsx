@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState, useCallback, useRef } from "react";
-import Image from "next/image";
 import { FiX, FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import SafeImage from "@/shared/components/SafeImage";
 
 interface CourseImageViewerModalProps {
   images: string[];
@@ -150,13 +150,15 @@ export default function CourseImageViewerModal({
 
         {/* Display Image */}
         <div className="relative w-full h-full max-h-[72vh] max-w-5xl flex items-center justify-center">
-          <Image
+          <SafeImage
             src={currentImage}
             alt={courseName || `Diving photo ${currentIndex + 1}`}
             fill
             sizes="100vw"
             priority
             className="object-contain object-center transition-all duration-200"
+            placeholderVariant="dark"
+            placeholderSize="lg"
           />
         </div>
 
@@ -192,12 +194,14 @@ export default function CourseImageViewerModal({
                 }`}
                 aria-label={`Jump to photo ${idx + 1}`}
               >
-                <Image
+                <SafeImage
                   src={src}
                   alt={`Thumbnail ${idx + 1}`}
                   fill
                   sizes="80px"
                   className="object-cover"
+                  placeholderVariant="dark"
+                  placeholderSize="xs"
                 />
               </button>
             ))}

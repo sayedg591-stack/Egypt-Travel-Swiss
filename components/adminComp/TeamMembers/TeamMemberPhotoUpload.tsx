@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { FiUploadCloud, FiRotateCcw } from "react-icons/fi";
+import SafeImage from "@/shared/components/SafeImage";
 
 interface TeamMemberPhotoUploadProps {
   previewUrl: string;
@@ -27,18 +27,15 @@ export default function TeamMemberPhotoUpload({
       </label>
       <div className="flex items-center gap-4 p-4 rounded-2xl border border-[#013E51]/10 bg-[#FAF7F2]/40">
         <div className="relative w-24 h-24 rounded-2xl overflow-hidden bg-white border border-[#013E51]/15 shrink-0 flex items-center justify-center">
-          {previewUrl ? (
-            <Image
-              src={previewUrl}
-              alt="Portrait Preview"
-              fill
-              sizes="96px"
-              className="object-cover object-top"
-              unoptimized
-            />
-          ) : (
-            <FiUploadCloud className="w-8 h-8 text-[#013E51]/40" />
-          )}
+          <SafeImage
+            src={previewUrl}
+            alt="Portrait Preview"
+            fill
+            sizes="96px"
+            className="object-cover object-top"
+            unoptimized
+            placeholderSize="xs"
+          />
         </div>
         <div className="flex-1 space-y-2">
           <input

@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Image from "next/image";
 import {
   FiCheck,
   FiImage,
@@ -19,6 +18,7 @@ import {
 import AdminDrawer from "@/components/adminComp/Common/AdminDrawer";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import { extractErrorMessage } from "@/shared/utils/errorHandler";
+import SafeImage from "@/shared/components/SafeImage";
 
 interface ServiceImagesDrawerProps {
   isOpen: boolean;
@@ -185,20 +185,15 @@ export default function ServiceImagesDrawer({
                   className="relative rounded-2xl overflow-hidden border border-gray-200 group bg-gray-50 flex flex-col"
                 >
                   <div className="relative aspect-4/3 w-full bg-gray-100">
-                    {fullUrl ? (
-                      <Image
-                        src={fullUrl}
-                        alt="Service Photo"
-                        fill
-                        sizes="(max-width: 640px) 50vw, 33vw"
-                        className="object-cover"
-                        unoptimized
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-gray-400">
-                        <FiImage className="w-6 h-6" />
-                      </div>
-                    )}
+                    <SafeImage
+                      src={fullUrl}
+                      alt="Service Photo"
+                      fill
+                      sizes="(max-width: 640px) 50vw, 33vw"
+                      className="object-cover"
+                      unoptimized
+                      placeholderSize="sm"
+                    />
                   </div>
 
                   <div className="p-2 bg-white flex items-center justify-end gap-1 border-t border-gray-100">

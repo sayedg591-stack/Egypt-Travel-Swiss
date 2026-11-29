@@ -17,6 +17,7 @@ import {
   useReorderHeroImagesMutation,
 } from "@/features/heroImages/useHeroImages";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
+import SafeImage from "@/shared/components/SafeImage";
 import HeroImageFormDrawer from "./HeroImageFormDrawer";
 import HeroImageDeleteModal from "./HeroImageDeleteModal";
 
@@ -142,12 +143,15 @@ export default function AdminHeroImagesPage() {
                 >
                   <div>
                     <div className="relative h-48 bg-[#013E51]/5 overflow-hidden">
-                      <img
+                      <SafeImage
                         src={imgUrl}
                         alt={item.title || `Hero slide ${item.displayOrder}`}
-                        className="w-full h-full object-cover"
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover"
+                        unoptimized
                       />
-                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#013E51]/90 text-white text-[11px] font-bold">
+                      <span className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full bg-[#013E51]/90 text-white text-[11px] font-bold">
                         Order #{item.displayOrder}
                       </span>
                     </div>

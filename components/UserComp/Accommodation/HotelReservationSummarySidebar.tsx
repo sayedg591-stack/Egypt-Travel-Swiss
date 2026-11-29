@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { FiCheckCircle } from "react-icons/fi";
 import { FaCompass } from "react-icons/fa";
@@ -9,7 +8,7 @@ import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { SelectedRoomItem } from "./HotelRoomSelectionStep";
 import { GuestDetailsState } from "./HotelGuestDetailsStep";
-import NoImagePlaceholder from "@/components/UserComp/Common/NoImagePlaceholder";
+import SafeImage from "@/shared/components/SafeImage";
 
 interface HotelReservationSummarySidebarProps {
   hotel: HotelApiItem;
@@ -75,17 +74,14 @@ export default function HotelReservationSummarySidebar({
       {/* Property Snippet Card */}
       <div className="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
         <div className="relative w-14 h-14 rounded-xl overflow-hidden shrink-0 bg-slate-200">
-          {primaryImg ? (
-            <Image
-              src={primaryImg}
-              alt={hotel.name}
-              fill
-              sizes="60px"
-              className="object-cover"
-            />
-          ) : (
-            <NoImagePlaceholder className="absolute inset-0" />
-          )}
+          <SafeImage
+            src={primaryImg}
+            alt={hotel.name}
+            fill
+            sizes="60px"
+            className="object-cover"
+            placeholderSize="xs"
+          />
         </div>
         <div className="min-w-0">
           <h4 className="font-[family-name:var(--font-cormorant)] text-base font-bold text-[#013E51] truncate">

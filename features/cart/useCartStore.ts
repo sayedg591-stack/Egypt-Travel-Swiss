@@ -93,7 +93,6 @@ export const useCartStore = create<CartStoreState>()(
         const primaryImageRaw =
           trip.images?.find((img) => img.isPrimary)?.imageUrl ||
           trip.images?.[0]?.imageUrl ||
-          trip.destinationInfo?.imageUrl ||
           "";
 
         const rawCat = trip.categoryName?.trim().toLowerCase() || "";
@@ -145,7 +144,6 @@ export const useCartStore = create<CartStoreState>()(
         const primaryImageRaw =
           trip.images?.find((img) => img.isPrimary)?.imageUrl ||
           trip.images?.[0]?.imageUrl ||
-          trip.destinationInfo?.imageUrl ||
           "";
 
         const rawCat = trip.categoryName?.trim().toLowerCase() || "";

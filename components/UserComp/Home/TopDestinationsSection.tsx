@@ -9,7 +9,7 @@ import { useLocale } from "@/shared/providers/LocaleProvider";
 import { useDestinationsQuery } from "@/features/destinations/useDestinations";
 import { localeToBackendLanguage } from "@/shared/utils/localeToBackendLanguage";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
-import NoImagePlaceholder from "@/components/UserComp/Common/NoImagePlaceholder";
+import SafeImage from "@/shared/components/SafeImage";
 import TopDestinationsDecorations from "./TopDestinationsDecorations";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -180,17 +180,15 @@ export default function TopDestinationsSection() {
                       href={`/${locale}/trips?dest=${dest.id}`}
                       className="group relative block aspect-[1/1.3] sm:aspect-[1/1.1] lg:aspect-[1/1.05] rounded-[20px] sm:rounded-[28px] overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 bg-[#013E51]"
                     >
-                      {imageSrc ? (
-                        <Image
-                          src={imageSrc}
-                          alt={dest.name}
-                          fill
-                          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
-                          className="object-cover transition-transform duration-500 group-hover:scale-105"
-                        />
-                      ) : (
-                        <NoImagePlaceholder className="absolute inset-0 bg-[#013E51] [&_span]:text-white/60" />
-                      )}
+                      <SafeImage
+                        src={imageSrc}
+                        alt={dest.name}
+                        fill
+                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        placeholderVariant="dark"
+                        placeholderClassName="bg-[#013E51]"
+                      />
 
                       {/* Bottom Gradient Overlay */}
                       <div

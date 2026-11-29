@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { BlogSectionApiItem } from "@/models/blog";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
+import SafeImage from "@/shared/components/SafeImage";
 
 interface BlogSectionItemProps {
   section: BlogSectionApiItem;
@@ -34,7 +34,7 @@ export default function BlogSectionItem({
       {/* Section image */}
       {hasImage && imageSrc && (
         <div className="relative w-full h-[220px] sm:h-[320px] md:h-[380px] rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm bg-slate-100">
-          <Image
+          <SafeImage
             src={imageSrc}
             alt={section.title || `Section ${section.sectionNumber}`}
             fill

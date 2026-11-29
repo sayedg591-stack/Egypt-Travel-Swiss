@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import {
   FiChevronLeft,
   FiChevronRight,
@@ -18,6 +17,7 @@ import {
   DivingCourseImageApiItem,
 } from "@/models/divingCourse";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
+import SafeImage from "@/shared/components/SafeImage";
 import CourseImageViewerModal from "./CourseImageViewerModal";
 
 interface CourseHeroGalleryProps {
@@ -33,9 +33,6 @@ interface CourseHeroGalleryProps {
   facilities?: DivingCourseFacilityApiItem[];
   onEnrollClick?: () => void;
 }
-
-const FALLBACK_MAIN_IMAGE =
-  "/home/DivingCourses/Gemini_Generated_Image_fdmthjfdmthjfdmt 1.png";
 
 const renderHighlightIcon = (icon?: string, fallbackIdx?: number) => {
   const norm = (icon || "").toLowerCase();
@@ -76,18 +73,18 @@ export default function CourseHeroGallery({
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [isViewerOpen, setIsViewerOpen] = useState(false);
 
-  const imageList = images && images.length > 0 ? images : [];
-  const totalImages = imageList.length > 0 ? imageList.length : 1;
+  const imageList = (images || []).filter((img) =>
+    Boolean(resolveApiImageUrl(img.imageUrl || img.url))
+  );
+  const totalImages = imageList.length;
+  const hasImages = totalImages > 0;
   const activeImageRaw =
     imageList[selectedIdx]?.imageUrl || imageList[selectedIdx]?.url;
-  const activeImageSrc = activeImageRaw
-    ? resolveApiImageUrl(activeImageRaw)
-    : FALLBACK_MAIN_IMAGE;
+  const activeImageSrc = resolveApiImageUrl(activeImageRaw);
 
-  const allImageUrls =
-    imageList.length > 0
-      ? imageList.map((img) => resolveApiImageUrl(img.imageUrl || img.url))
-      : [FALLBACK_MAIN_IMAGE];
+  const allImageUrls = imageList.map((img) =>
+    resolveApiImageUrl(img.imageUrl || img.url)
+  );
 
   const code = (currency || "EUR").toUpperCase();
   const symbol =
@@ -179,57 +176,62 @@ export default function CourseHeroGallery({
           <div className="lg:col-span-6 flex flex-col">
             {/* Main Photo Card (Click to open fullscreen modal) */}
             <div
-              onClick={() => setIsViewerOpen(true)}
-              className="group relative w-full h-[280px] sm:h-[360px] lg:h-[400px] rounded-[20px] overflow-hidden shadow-md bg-[#012533] cursor-pointer"
+              onClick={() => hasImages && setIsViewerOpen(true)}
+              className={`group relative w-full h-[280px] sm:h-[360px] lg:h-[400px] rounded-[20px] overflow-hidden shadow-md bg-[#012533] ${hasImages ? "cursor-pointer" : ""}`}
             >
-              <Image
+              <SafeImage
                 src={activeImageSrc}
                 alt={name}
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 600px"
                 className="object-cover transition-transform duration-500 group-hover:scale-103"
+                placeholderVariant="dark"
               />
 
               {/* Top Right Fullscreen Icon Pill */}
-              <div className="absolute top-3 right-3 z-10 p-2 rounded-full bg-black/50 text-white opacity-80 group-hover:opacity-100 transition-opacity backdrop-blur-xs">
-                <FiMaximize2 className="w-4 h-4 text-[#E8B34A]" />
-              </div>
+              {hasImages && (
+                <div className="absolute top-3 right-3 z-10 p-2 rounded-full bg-black/50 text-white opacity-80 group-hover:opacity-100 transition-opacity backdrop-blur-xs">
+                  <FiMaximize2 className="w-4 h-4 text-[#E8B34A]" />
+                </div>
+              )}
 
               {/* Bottom Controls Overlay */}
-              <div className="absolute inset-x-0 bottom-3 px-4 flex items-center justify-between pointer-events-none z-10">
-                {/* Prev Button */}
-                {totalImages > 1 && (
-                  <button
-                    type="button"
-                    onClick={handlePrev}
-                    aria-label="Previous image"
-                    className="pointer-events-auto w-8 h-8 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center backdrop-blur-xs transition-colors"
-                  >
-                    <FiChevronLeft className="w-4 h-4" />
-                  </button>
-                )}
+              {hasImages && (
+                <div className="absolute inset-x-0 bottom-3 px-4 flex items-center justify-between pointer-events-none z-10">
+                  {/* Prev Button */}
+                  {totalImages > 1 && (
+                    <button
+                      type="button"
+                      onClick={handlePrev}
+                      aria-label="Previous image"
+                      className="pointer-events-auto w-8 h-8 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center backdrop-blur-xs transition-colors"
+                    >
+                      <FiChevronLeft className="w-4 h-4" />
+                    </button>
+                  )}
 
-                {/* Counter Pill */}
-                <div className="mx-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/60 text-white text-xs font-medium backdrop-blur-xs">
-                  <FiCamera className="w-3.5 h-3.5 text-[#E8B34A]" />
-                  <span>
-                    {selectedIdx + 1} / {totalImages}
-                  </span>
+                  {/* Counter Pill */}
+                  <div className="mx-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/60 text-white text-xs font-medium backdrop-blur-xs">
+                    <FiCamera className="w-3.5 h-3.5 text-[#E8B34A]" />
+                    <span>
+                      {selectedIdx + 1} / {totalImages}
+                    </span>
+                  </div>
+
+                  {/* Next Button */}
+                  {totalImages > 1 && (
+                    <button
+                      type="button"
+                      onClick={handleNext}
+                      aria-label="Next image"
+                      className="pointer-events-auto w-8 h-8 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center backdrop-blur-xs transition-colors"
+                    >
+                      <FiChevronRight className="w-4 h-4" />
+                    </button>
+                  )}
                 </div>
-
-                {/* Next Button */}
-                {totalImages > 1 && (
-                  <button
-                    type="button"
-                    onClick={handleNext}
-                    aria-label="Next image"
-                    className="pointer-events-auto w-8 h-8 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center backdrop-blur-xs transition-colors"
-                  >
-                    <FiChevronRight className="w-4 h-4" />
-                  </button>
-                )}
-              </div>
+              )}
             </div>
 
             {/* Thumbnail Strip */}
@@ -237,9 +239,7 @@ export default function CourseHeroGallery({
               <div className="flex items-center gap-2.5 mt-3.5 overflow-x-auto pb-1 scrollbar-none">
                 {imageList.map((img, idx) => {
                   const rawUrl = img.imageUrl || img.url;
-                  const src = rawUrl
-                    ? resolveApiImageUrl(rawUrl)
-                    : FALLBACK_MAIN_IMAGE;
+                  const src = resolveApiImageUrl(rawUrl);
                   const isSelected = idx === selectedIdx;
 
                   return (
@@ -253,12 +253,14 @@ export default function CourseHeroGallery({
                           : "opacity-70 hover:opacity-100"
                       }`}
                     >
-                      <Image
+                      <SafeImage
                         src={src}
                         alt={`${name} thumbnail ${idx + 1}`}
                         fill
                         sizes="80px"
                         className="object-cover"
+                        placeholderVariant="dark"
+                        placeholderSize="xs"
                       />
                     </button>
                   );

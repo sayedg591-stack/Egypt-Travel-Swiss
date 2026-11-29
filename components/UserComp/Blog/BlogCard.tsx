@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
@@ -9,7 +8,7 @@ import { BlogApiItem } from "@/models/blog";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import { buildBlogDetailsPath } from "@/shared/utils/slugify";
-import NoImagePlaceholder from "@/components/UserComp/Common/NoImagePlaceholder";
+import SafeImage from "@/shared/components/SafeImage";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -108,17 +107,13 @@ export default function BlogCard({ post, index = 0, onRead }: BlogCardProps) {
       <div>
         {/* Cover Image */}
         <div className="relative w-full h-[220px] sm:h-[240px] lg:h-[250px] overflow-hidden bg-slate-100">
-          {imageSrc ? (
-            <Image
-              src={imageSrc}
-              alt={post.title}
-              fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
-            />
-          ) : (
-            <NoImagePlaceholder className="absolute inset-0" />
-          )}
+          <SafeImage
+            src={imageSrc}
+            alt={post.title}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+          />
         </div>
 
         {/* Content Body */}

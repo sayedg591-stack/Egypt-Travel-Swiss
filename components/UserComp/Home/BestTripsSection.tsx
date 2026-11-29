@@ -78,14 +78,13 @@ export default function BestTripsSection() {
             </motion.div>
 
             <motion.h2
-              className="whitespace-nowrap font-[family-name:var(--font-cormorant)] text-2xl sm:text-4xl lg:text-[56px] font-bold tracking-[0.08em] uppercase leading-none"
+              className="whitespace-nowrap font-[family-name:var(--font-cormorant)] text-2xl sm:text-4xl lg:text-[56px] font-bold tracking-[0.08em] uppercase leading-none text-white"
               initial={shouldReduceMotion ? undefined : { opacity: 0, y: 20 }}
               whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.6, ease: EASING }}
             >
-              <span className="text-white">{t.titlePart1 || "BEST"} </span>
-              <span className="text-[#E8B34A] italic">{t.titlePart2 || "TRIPS"}</span>
+              {t.titlePart1 || "BEST"} {t.titlePart2 || "TRIPS"}
             </motion.h2>
 
             <motion.div

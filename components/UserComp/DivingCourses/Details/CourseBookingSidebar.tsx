@@ -1,12 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import { FiArrowRight, FiCompass, FiLoader } from "react-icons/fi";
 import { getTomorrowIsoDate, formatPriceAmount } from "@/shared/utils/cartPricing";
 import { useCourseBookingSubmit } from "@/features/divingCourses/useCourseBookingSubmit";
 import CourseGuestDetailsFields from "./CourseGuestDetailsFields";
-import NoImagePlaceholder from "@/components/UserComp/Common/NoImagePlaceholder";
+import SafeImage from "@/shared/components/SafeImage";
 
 interface CourseBookingSidebarProps {
   courseId: string;
@@ -35,9 +34,6 @@ export default function CourseBookingSidebar({
   const [phone, setPhone] = useState("");
   const [hotelName, setHotelName] = useState("");
   const [roomNo, setRoomNo] = useState("");
-  const [imgError, setImgError] = useState(false);
-
-  const hasImage = Boolean(courseImage) && !imgError;
 
   const code = (currency || "EUR").toUpperCase();
   const symbol =
@@ -94,18 +90,14 @@ export default function CourseBookingSidebar({
       {/* Mini Course Preview Box */}
       <div className="flex items-center gap-3 p-3 rounded-[16px] bg-[#FAF7F2] border border-[#013E51]/5 mb-4">
         <div className="relative w-11 h-11 rounded-[10px] overflow-hidden shrink-0 bg-[#013E51]/8">
-          {hasImage ? (
-            <Image
-              src={courseImage!}
-              alt={courseName}
-              fill
-              sizes="44px"
-              className="object-cover"
-              onError={() => setImgError(true)}
-            />
-          ) : (
-            <NoImagePlaceholder className="absolute inset-0 text-center px-0.5 leading-tight" />
-          )}
+          <SafeImage
+            src={courseImage}
+            alt={courseName}
+            fill
+            sizes="44px"
+            className="object-cover"
+            placeholderSize="xs"
+          />
         </div>
         <div className="min-w-0">
           <p className="font-[family-name:var(--font-cormorant)] text-sm font-bold text-[#013E51] truncate">

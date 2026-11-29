@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import {
   FiEdit2,
   FiImage,
@@ -14,6 +13,7 @@ import {
 import { FaCar } from "react-icons/fa";
 import { TripApiItem } from "@/models/trip";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
+import SafeImage from "@/shared/components/SafeImage";
 
 interface TripsTableProps {
   items: TripApiItem[];
@@ -103,20 +103,15 @@ export default function TripsTable({
                   {/* Photo */}
                   <td className="py-4 px-5">
                     <div className="relative w-14 h-14 rounded-xl overflow-hidden bg-gray-100 border border-[#013E51]/10 shrink-0">
-                      {fullImageUrl ? (
-                        <Image
-                          src={fullImageUrl}
-                          alt={item.name}
-                          fill
-                          sizes="56px"
-                          className="object-cover"
-                          unoptimized
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center text-gray-400">
-                          <FiImage className="w-5 h-5" />
-                        </div>
-                      )}
+                      <SafeImage
+                        src={fullImageUrl}
+                        alt={item.name}
+                        fill
+                        sizes="56px"
+                        className="object-cover"
+                        unoptimized
+                        placeholderSize="xs"
+                      />
                       {totalImages > 0 && (
                         <span className="absolute bottom-1 right-1 px-1 rounded bg-black/60 text-[9px] font-bold text-white">
                           {totalImages}

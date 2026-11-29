@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
@@ -11,7 +11,7 @@ import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import { buildDivingCourseDetailsPath } from "@/shared/utils/slugify";
 import { useDivingCoursesQuery } from "@/features/divingCourses/useDivingCourses";
 import { DivingCourseApiItem } from "@/models/divingCourse";
-import NoImagePlaceholder from "@/components/UserComp/Common/NoImagePlaceholder";
+import SafeImage from "@/shared/components/SafeImage";
 
 const BRAND_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -57,7 +57,6 @@ function formatPriceString(price: number, currency: string, fromLabel: string): 
 export default function DivingCoursesSection() {
   const { locale, dictionary } = useLocale();
   const shouldReduce = useReducedMotion();
-  const [imgErrors, setImgErrors] = useState<Record<string, boolean>>({});
 
   const d = dictionary.homePage?.divingCourses;
   const backendLanguage = localeToBackendLanguage(locale);
@@ -193,23 +192,15 @@ export default function DivingCoursesSection() {
                       <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 pr-2 sm:pr-3">
                         {/* Thumbnail Image */}
                         <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-[14px] sm:rounded-[18px] overflow-hidden shrink-0 shadow-md bg-[#012533]">
-                          {course.image && !imgErrors[course.id] ? (
-                            <Image
-                              src={course.image}
-                              alt={course.title}
-                              fill
-                              sizes="80px"
-                              className="object-cover transition-transform duration-500 group-hover:scale-105"
-                              onError={() =>
-                                setImgErrors((prev) => ({
-                                  ...prev,
-                                  [course.id]: true,
-                                }))
-                              }
-                            />
-                          ) : (
-                            <NoImagePlaceholder className="absolute inset-0 bg-[#012533] [&_span]:text-white/60 text-center px-1" />
-                          )}
+                          <SafeImage
+                            src={course.image}
+                            alt={course.title}
+                            fill
+                            sizes="80px"
+                            className="object-cover transition-transform duration-500 group-hover:scale-105"
+                            placeholderVariant="dark"
+                            placeholderSize="xs"
+                          />
                         </div>
 
                         {/* Course Text Details */}

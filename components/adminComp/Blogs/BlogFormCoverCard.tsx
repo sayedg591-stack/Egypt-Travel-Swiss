@@ -1,7 +1,7 @@
-import Image from "next/image";
-import { FiUpload, FiImage, FiTrash2, FiCopy } from "react-icons/fi";
+import { FiUpload, FiTrash2, FiCopy } from "react-icons/fi";
 import { BlogLocalizedText } from "@/models/blog";
 import LanguageFlag from "@/components/adminComp/Common/LanguageFlag";
+import SafeImage from "@/shared/components/SafeImage";
 import { BLOG_LANGUAGES, resolveBlogImageUrl } from "./blogHelpers";
 
 interface BlogFormCoverCardProps {
@@ -65,22 +65,14 @@ export default function BlogFormCoverCard({
           Main Article Cover Image
         </label>
         <div className="relative w-full h-44 rounded-2xl overflow-hidden bg-gray-50 border border-gray-200 flex items-center justify-center">
-          {previewUrl ? (
-            <Image
-              src={previewUrl}
-              alt={title.en || "Cover preview"}
-              fill
-              sizes="600px"
-              className="object-cover"
-            />
-          ) : (
-            <div className="text-center text-gray-400">
-              <FiImage className="w-8 h-8 mx-auto mb-1 opacity-50" />
-              <span className="text-xs font-semibold">
-                No cover image chosen
-              </span>
-            </div>
-          )}
+          <SafeImage
+            src={previewUrl}
+            alt={title.en || "Cover preview"}
+            fill
+            sizes="600px"
+            className="object-cover"
+            unoptimized
+          />
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 pt-1">

@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import {
   FiEdit2,
   FiImage,
@@ -11,6 +10,7 @@ import {
 import { FaStar } from "react-icons/fa";
 import { DivingCourseApiItem } from "@/models/divingCourse";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
+import SafeImage from "@/shared/components/SafeImage";
 
 interface DivingCoursesTableProps {
   courses: DivingCourseApiItem[];
@@ -87,20 +87,15 @@ export default function DivingCoursesTable({
                         title="Manage photos"
                         className="relative w-24 h-16 sm:w-28 sm:h-20 rounded-xl bg-gray-100 overflow-hidden shrink-0 border border-gray-200 cursor-pointer hover:ring-2 hover:ring-[#013E51]/30 transition group/img shadow-2xs"
                       >
-                        {fullCover ? (
-                          <Image
-                            src={fullCover}
-                            alt={course.name}
-                            fill
-                            className="object-cover group-hover/img:scale-105 transition duration-300"
-                            unoptimized
-                          />
-                        ) : (
-                          <div className="w-full h-full flex flex-col items-center justify-center text-gray-400 gap-1 bg-gray-50">
-                            <FiImage className="w-5 h-5 text-gray-300" />
-                            <span className="text-[10px] text-gray-400">No photo</span>
-                          </div>
-                        )}
+                        <SafeImage
+                          src={fullCover}
+                          alt={course.name}
+                          fill
+                          sizes="80px"
+                          className="object-cover group-hover/img:scale-105 transition duration-300"
+                          unoptimized
+                          placeholderSize="xs"
+                        />
                         <span className="absolute bottom-1 right-1 px-1.5 py-0.5 rounded-md bg-black/70 text-white text-[10px] font-bold flex items-center gap-1 backdrop-blur-xs">
                           <FiImage className="w-2.5 h-2.5 text-[#E8B34A]" />
                           <span>{photosCount}</span>
