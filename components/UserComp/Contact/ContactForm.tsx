@@ -5,12 +5,13 @@ import { FiArrowRight, FiChevronDown, FiCheck } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { toast } from "sonner";
 import { useLocale } from "@/shared/providers/LocaleProvider";
-
-const CONTACT_WHATSAPP_NUMBER = "201004829104";
+import { toDialDigits, useSiteSettings } from "@/features/settings/useSettings";
 
 export default function ContactForm() {
   const { dictionary: dict } = useLocale();
   const f = dict.contact.form;
+  const settings = useSiteSettings();
+  const whatsappDigits = toDialDigits(settings.whatsapp_number);
 
   const [formData, setFormData] = useState({
     fullName: "",
@@ -47,8 +48,10 @@ export default function ContactForm() {
       formData.message.trim(),
     ];
 
+    if (!whatsappDigits) return;
+
     const encodedText = encodeURIComponent(textLines.join("\n"));
-    const whatsappUrl = `https://wa.me/${CONTACT_WHATSAPP_NUMBER}?text=${encodedText}`;
+    const whatsappUrl = `https://wa.me/${whatsappDigits}?text=${encodedText}`;
 
     if (typeof window !== "undefined") {
       window.open(whatsappUrl, "_blank", "noopener,noreferrer");
@@ -189,24 +192,26 @@ export default function ContactForm() {
           </div>
 
           {/* Submit Button */}
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full mt-3 py-3.5 sm:py-4 px-8 rounded-full bg-[#013E51] text-white font-[family-name:var(--font-lato)] font-bold text-sm sm:text-base hover:bg-[#024f68] transition-all duration-300 flex items-center justify-center gap-2.5 shadow-sm hover:shadow-md disabled:opacity-70 cursor-pointer"
-          >
-            {isSent ? (
-              <>
-                <FiCheck className="w-4 h-4 text-[#25D366]" />
-                <span>{f.sent}</span>
-              </>
-            ) : (
-              <>
-                <FaWhatsapp className="w-4 h-4 text-[#25D366]" />
-                <span>{isSubmitting ? f.sending : f.send}</span>
-                <FiArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </>
-            )}
-          </button>
+          {whatsappDigits && (
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="w-full mt-3 py-3.5 sm:py-4 px-8 rounded-full bg-[#013E51] text-white font-[family-name:var(--font-lato)] font-bold text-sm sm:text-base hover:bg-[#024f68] transition-all duration-300 flex items-center justify-center gap-2.5 shadow-sm hover:shadow-md disabled:opacity-70 cursor-pointer"
+            >
+              {isSent ? (
+                <>
+                  <FiCheck className="w-4 h-4 text-[#25D366]" />
+                  <span>{f.sent}</span>
+                </>
+              ) : (
+                <>
+                  <FaWhatsapp className="w-4 h-4 text-[#25D366]" />
+                  <span>{isSubmitting ? f.sending : f.send}</span>
+                  <FiArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </>
+              )}
+            </button>
+          )}
         </form>
       </div>
     </div>

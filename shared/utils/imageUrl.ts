@@ -1,8 +1,6 @@
 import { API_BASE_URL } from "@/clientApi/apiConfig";
 
 export const DEFAULT_TRIP_IMAGE = "/Trips/heroTrips.png";
-export const DEFAULT_SERVICE_IMAGE =
-  "/home/Categories/5af697b0125109949149af917bc7716385d9cf04.png";
 
 export function resolveApiImageUrl(imageUrl?: string | null): string {
   if (!imageUrl || imageUrl.trim() === "") return "";

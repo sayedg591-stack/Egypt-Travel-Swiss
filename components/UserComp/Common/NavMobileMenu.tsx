@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion, type Variants } from "framer
 import { FiX, FiChevronRight } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { Dictionary } from "@/features/i18n/i18nConfig";
+import { toDialDigits, useSiteSettings } from "@/features/settings/useSettings";
 import LanguageSwitcher from "./LanguageSwitcher";
 
 interface NavLinkItem {
@@ -67,6 +68,9 @@ export default function NavMobileMenu({
 }: NavMobileMenuProps) {
   const shouldReduce = useReducedMotion();
   const isHomeActive = pathname === `/${locale}` || pathname === `/${locale}/`;
+
+  const settings = useSiteSettings();
+  const whatsappDigits = toDialDigits(settings.whatsapp_number);
 
   // Lock body scroll when mobile drawer is open
   useEffect(() => {
@@ -217,17 +221,19 @@ export default function NavMobileMenu({
             </div>
 
             {/* Pinned Bottom Footer Actions */}
-            <div className="p-5 border-t border-gray-100 bg-[#FAF7F2]/60 shrink-0">
-              <a
-                href="https://wa.me/201004829104"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-3 px-4 rounded-xl bg-white border border-[#25D366]/40 text-[#013E51] hover:bg-[#25D366]/10 text-xs font-semibold flex items-center justify-center gap-2 transition-colors shadow-2xs"
-              >
-                <FaWhatsapp className="w-4 h-4 text-[#25D366]" />
-                <span>WhatsApp Concierge</span>
-              </a>
-            </div>
+            {whatsappDigits && (
+              <div className="p-5 border-t border-gray-100 bg-[#FAF7F2]/60 shrink-0">
+                <a
+                  href={`https://wa.me/${whatsappDigits}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-3 px-4 rounded-xl bg-white border border-[#25D366]/40 text-[#013E51] hover:bg-[#25D366]/10 text-xs font-semibold flex items-center justify-center gap-2 transition-colors shadow-2xs"
+                >
+                  <FaWhatsapp className="w-4 h-4 text-[#25D366]" />
+                  <span>WhatsApp Concierge</span>
+                </a>
+              </div>
+            )}
           </motion.aside>
         </div>
       )}

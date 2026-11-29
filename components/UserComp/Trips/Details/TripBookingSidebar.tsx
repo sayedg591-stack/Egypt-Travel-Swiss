@@ -9,6 +9,7 @@ import { TripApiItem } from "@/models/trip";
 import { ServiceApiItem } from "@/models/service";
 import { Dictionary } from "@/features/i18n/i18nConfig";
 import { useCartStore } from "@/features/cart/useCartStore";
+import { toDialDigits, useSiteSettings } from "@/features/settings/useSettings";
 import { useMatchPrivateVehicleTransfersQuery } from "@/features/privateVehicles/usePrivateVehicleTransfers";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import TripDatePicker from "@/components/UserComp/Common/TripDatePicker";
@@ -88,7 +89,11 @@ export const TripBookingSidebar: React.FC<TripBookingSidebarProps> = ({
     "/Trips/heroTrips.png";
   const imageSrc = resolveApiImageUrl(primaryImage) || "/Trips/heroTrips.png";
 
+  const settings = useSiteSettings();
+  const whatsappDigits = toDialDigits(settings.whatsapp_number);
+
   const whatsappUrl = useMemo(() => {
+    if (!whatsappDigits) return "";
     const lines = [
       `Hello Egypt Travel Swiss! I would like to inquire about:`,
       `*Trip:* ${trip.name}`,
@@ -99,8 +104,8 @@ export const TripBookingSidebar: React.FC<TripBookingSidebarProps> = ({
     if (isPrivate && privateTransfer) lines.push(`*Private Transfer:* ${privateTransfer.vehicleName} (${transferPrice} €)`);
     if (selectedServices.length > 0) lines.push(`*Extra Services:* ${selectedServices.map((s) => s.name).join(", ")}`);
     lines.push(`Please let me know the full price and availability details.`);
-    return `https://wa.me/201004829104?text=${encodeURIComponent(lines.join("\n"))}`;
-  }, [trip.name, isPrivate, leaveDate, noAdult, noChild, noInf, privateTransfer, transferPrice, selectedServices]);
+    return `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(lines.join("\n"))}`;
+  }, [whatsappDigits, trip.name, isPrivate, leaveDate, noAdult, noChild, noInf, privateTransfer, transferPrice, selectedServices]);
 
   const todayStr = useMemo(() => new Date().toISOString().split("T")[0], []);
   const isDateValid = isDateAvailableForTrip(leaveDate, trip.availableDays);

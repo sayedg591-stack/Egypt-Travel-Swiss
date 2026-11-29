@@ -1,8 +1,23 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import BookingSuccessPage from "@/components/UserComp/BookingSuccess/BookingSuccessPage";
+import { buildPageMetadata } from "@/shared/utils/seo";
 
 interface PageProps {
   params: Promise<{ local: string }>;
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
+  const { local } = await params;
+  return buildPageMetadata({
+    locale: local,
+    pathSuffix: "/booking-success",
+    title: "Booking Confirmed",
+    description: "Your Egypt Travel Swiss booking has been confirmed.",
+    noIndex: true,
+  });
 }
 
 export default async function Page({ params }: PageProps) {

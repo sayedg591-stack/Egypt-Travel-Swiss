@@ -1,5 +1,22 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import BookingFormPage from "@/components/UserComp/Bookings/BookingFormPage";
+import { buildPageMetadata } from "@/shared/utils/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ local: string }>;
+}): Promise<Metadata> {
+  const { local } = await params;
+  return buildPageMetadata({
+    locale: local,
+    pathSuffix: "/bookings",
+    title: "Bookings",
+    description: "Manage your Egypt Travel Swiss booking.",
+    noIndex: true,
+  });
+}
 
 export default function BookingsRoute() {
   return (

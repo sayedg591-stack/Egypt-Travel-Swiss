@@ -8,6 +8,7 @@ import { CartPricingSummary } from "@/models/cart";
 import { formatPriceAmount } from "@/shared/utils/cartPricing";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { useCartStore } from "@/features/cart/useCartStore";
+import { toDialDigits, useSiteSettings } from "@/features/settings/useSettings";
 import CartPromoCodeSection from "./CartPromoCodeSection";
 
 interface CartOrderSummaryProps {
@@ -22,8 +23,11 @@ export default function CartOrderSummary({
   const { locale, dictionary } = useLocale();
   const t = dictionary.cartPage;
   const { items, promoCode, setPromoCode } = useCartStore();
+  const settings = useSiteSettings();
+  const whatsappDigits = toDialDigits(settings.whatsapp_number);
 
   const whatsappInquiryUrl = useMemo(() => {
+    if (!whatsappDigits) return "";
     const lines = [
       "Hello Egypt Travel Swiss! I have excursions in my booking cart with 'Price on contact':",
       ...items.map(
@@ -32,8 +36,8 @@ export default function CartOrderSummary({
       ),
       "Please let me know the full confirmed price for my booking.",
     ];
-    return `https://wa.me/201004829104?text=${encodeURIComponent(lines.join("\n"))}`;
-  }, [items]);
+    return `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(lines.join("\n"))}`;
+  }, [items, whatsappDigits]);
 
   return (
     <div className="bg-white rounded-2xl sm:rounded-3xl p-6 shadow-[0px_12px_32px_0px_#013E511A] border border-gray-100 space-y-6 font-[family-name:var(--font-lato)] sticky top-28">
@@ -137,15 +141,17 @@ export default function CartOrderSummary({
                 "You can still book directly below! Note that the price shown here is not the full total as some excursions have prices available on contact. Please contact us on WhatsApp so you have the full price."}
             </p>
           </div>
-          <a
-            href={whatsappInquiryUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-bold transition-colors shadow-xs"
-          >
-            <FaWhatsapp className="w-4 h-4" />
-            <span>{t?.inquireWhatsApp || "Contact on WhatsApp for Full Price"}</span>
-          </a>
+          {whatsappInquiryUrl && (
+            <a
+              href={whatsappInquiryUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-bold transition-colors shadow-xs"
+            >
+              <FaWhatsapp className="w-4 h-4" />
+              <span>{t?.inquireWhatsApp || "Contact on WhatsApp for Full Price"}</span>
+            </a>
+          )}
         </div>
       )}
 

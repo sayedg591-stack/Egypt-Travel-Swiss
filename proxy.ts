@@ -68,6 +68,8 @@ const VALID_ADMIN_SUBPATHS = new Set([
   "flight-locations",
   "diving-courses",
   "private-vehicles",
+  "settings",
+  "hero-images",
 ]);
 
 function getPreferredLocale(request: NextRequest): SupportedLocale {

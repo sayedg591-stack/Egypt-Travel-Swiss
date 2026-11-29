@@ -68,7 +68,7 @@ export default function BestTripCard({
 
   return (
     <motion.div
-      className="group bg-white rounded-[28px] overflow-hidden shadow-xl flex flex-col justify-between transition-all duration-300 hover:shadow-2xl"
+      className="group w-full h-full bg-white rounded-[28px] overflow-hidden shadow-xl flex flex-col justify-between transition-all duration-300 hover:shadow-2xl"
       initial={shouldReduceMotion ? undefined : { opacity: 0, y: 30 }}
       whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
       whileHover={shouldReduceMotion ? undefined : { y: -6 }}
@@ -83,7 +83,7 @@ export default function BestTripCard({
         {/* Image & Badge Container - Clickable Link */}
         <Link
           href={detailsPath}
-          className="block relative w-full h-64 sm:h-72 overflow-hidden bg-[#013E51]/10 cursor-pointer"
+          className="block relative w-full aspect-[16/10] overflow-hidden bg-[#013E51]/10 cursor-pointer"
         >
           {trip.categoryName && (
             <span className="absolute top-4 left-4 z-10 px-4 py-1.5 rounded-full bg-[#013E51]/90 text-white text-xs font-semibold backdrop-blur-md shadow-xs">
@@ -97,7 +97,7 @@ export default function BestTripCard({
               alt={trip.name}
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              className="object-cover transition-transform duration-700 ease-out group-hover:scale-106"
+              className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-106"
               onError={(e) => {
                 const target = e.currentTarget;
                 if (!target.src.includes("heroTrips")) {
@@ -113,7 +113,7 @@ export default function BestTripCard({
         </Link>
 
         {/* Card Information */}
-        <div className="p-6 space-y-4">
+        <div className="p-5 space-y-3">
           {/* Location & Duration Row */}
           <div className="flex items-center justify-between text-xs font-[family-name:var(--font-lato)]">
             <span className="flex items-center gap-1.5 text-[#888888] font-medium">
@@ -133,20 +133,20 @@ export default function BestTripCard({
             href={detailsPath}
             className="block group-hover:text-[#025a75] transition-colors"
           >
-            <h3 className="font-[family-name:var(--font-cormorant)] text-2xl lg:text-[26px] font-bold text-[#013E51] leading-tight line-clamp-3 min-h-[56px]">
+            <h3 className="font-[family-name:var(--font-cormorant)] text-xl lg:text-[23px] font-bold text-[#013E51] leading-tight line-clamp-3 min-h-[76px] lg:min-h-[84px]">
               {trip.name}
             </h3>
           </Link>
 
           {/* Price */}
-          <div className="flex items-baseline gap-2 pt-1 font-[family-name:var(--font-lato)]">
+          <div className="flex items-baseline gap-2 pt-0.5 font-[family-name:var(--font-lato)]">
             {Number(trip.adultPrice) <= 0 ? (
               <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#E8B34A]/15 text-[#013E51] font-bold text-xs sm:text-[13px] border border-[#E8B34A]/30">
                 {t.priceOnContact || "Price available on contact"}
               </span>
             ) : (
               <>
-                <span className="font-bold text-2xl text-[#013E51]">
+                <span className="font-bold text-xl lg:text-2xl text-[#013E51]">
                   {trip.adultPrice.toFixed(2)} {trip.currencyName || "€"}
                 </span>
                 <span className="text-xs text-[#888888]">{t.perPerson}</span>
@@ -157,10 +157,10 @@ export default function BestTripCard({
       </div>
 
       {/* Action Buttons Row */}
-      <div className="px-6 pb-6 pt-2 grid grid-cols-2 gap-3 font-[family-name:var(--font-lato)]">
+      <div className="px-5 pb-5 pt-1 grid grid-cols-2 gap-3 font-[family-name:var(--font-lato)]">
         <Link
           href={detailsPath}
-          className="w-full py-3 px-4 rounded-xl bg-[#013E51] hover:bg-[#024f67] text-white text-sm font-semibold transition-all flex items-center justify-center text-center shadow-xs active:scale-[0.98]"
+          className="w-full py-2.5 px-4 rounded-xl bg-[#013E51] hover:bg-[#024f67] text-white text-sm font-semibold transition-all flex items-center justify-center text-center shadow-xs active:scale-[0.98]"
         >
           {t.bookNow}
         </Link>
@@ -168,7 +168,7 @@ export default function BestTripCard({
         <button
           type="button"
           onClick={handleAddToCart}
-          className="w-full py-3 px-4 rounded-xl border border-[#013E51] hover:bg-[#013E51]/5 text-[#013E51] text-sm font-semibold transition-all flex items-center justify-center gap-2 text-center active:scale-[0.98] cursor-pointer"
+          className="w-full py-2.5 px-4 rounded-xl border border-[#013E51] hover:bg-[#013E51]/5 text-[#013E51] text-sm font-semibold transition-all flex items-center justify-center gap-2 text-center active:scale-[0.98] cursor-pointer"
         >
           <FiShoppingCart className="w-4 h-4 shrink-0" />
           <span>{t.addToCart}</span>

@@ -9,6 +9,7 @@ import { useTripsQuery } from "@/features/trips/useTrips";
 import { localeToBackendLanguage } from "@/shared/utils/localeToBackendLanguage";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import BestTripCard, { BestTripItemData } from "./BestTripCard";
+import BestTripsDecorations from "./BestTripsDecorations";
 
 const EASING = [0.22, 1, 0.36, 1] as const;
 
@@ -23,12 +24,12 @@ export default function BestTripsSection() {
   );
 
   const { data: trips = [], isLoading } = useTripsQuery({
-    PageSize: 3,
+    PageSize: 6,
     language: backendLanguage,
   });
 
   const bestTrips = useMemo<BestTripItemData[]>(() => {
-    return trips.slice(0, 3).map((trip) => {
+    return trips.slice(0, 6).map((trip) => {
       const primaryImage = trip.images.find((img) => img.isPrimary);
       const imageUrl = primaryImage?.imageUrl || trip.images[0]?.imageUrl;
 
@@ -49,73 +50,32 @@ export default function BestTripsSection() {
   }, [trips]);
 
   return (
-    <section className="relative w-full bg-[#013E51] overflow-hidden py-16 sm:py-20 lg:py-24">
-      {/* Decorative Subtle Aquatic Background Icons */}
-      <motion.div
-        className="absolute top-6 left-6 w-24 h-24 sm:w-32 sm:h-32 opacity-40 pointer-events-none"
-        initial={shouldReduceMotion ? undefined : { opacity: 0, x: -20 }}
-        whileInView={shouldReduceMotion ? undefined : { opacity: 0.4, x: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.8, ease: EASING }}
-      >
-        <Image
-          src="/home/BestTrips/mask.svg"
-          alt=""
-          width={120}
-          height={120}
-          className="w-full h-full object-contain"
-        />
-      </motion.div>
-
-      <motion.div
-        className="absolute top-8 right-6 w-24 h-24 sm:w-32 sm:h-32 opacity-40 pointer-events-none scale-x-[-1]"
-        initial={shouldReduceMotion ? undefined : { opacity: 0, x: 20 }}
-        whileInView={shouldReduceMotion ? undefined : { opacity: 0.4, x: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.8, ease: EASING }}
-      >
-        <Image
-          src="/home/BestTrips/mask.svg"
-          alt=""
-          width={120}
-          height={120}
-          className="w-full h-full object-contain"
-        />
-      </motion.div>
-
-      <motion.div
-        className="absolute bottom-20 left-1/4 w-20 h-20 sm:w-24 sm:h-24 opacity-35 pointer-events-none -rotate-12 hidden sm:block"
-        initial={shouldReduceMotion ? undefined : { opacity: 0, y: 20 }}
-        whileInView={shouldReduceMotion ? undefined : { opacity: 0.35, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.8, delay: 0.2, ease: EASING }}
-      >
-        <Image
-          src="/home/BestTrips/fish.svg"
-          alt=""
-          width={90}
-          height={90}
-          className="w-full h-full object-contain"
-        />
-      </motion.div>
+    <section className="relative w-full bg-[#013E51] overflow-hidden pt-16 pb-32 sm:py-20 lg:py-24">
+      <BestTripsDecorations />
 
       {/* Main Content Container */}
-      <div className="relative z-10 max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
-        {/* Section Title with Animated Golden Gradient Lines */}
+      <div className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-10 lg:px-16">
+        {/* Section Title with Decorative SVG Lines */}
         <div className="text-center mb-2">
-          <div className="inline-flex flex-nowrap items-center justify-center gap-2 sm:gap-4 lg:gap-6">
-            <motion.span
+          <div className="inline-flex flex-nowrap items-center justify-center gap-3 sm:gap-5 lg:gap-6">
+            <motion.div
               aria-hidden="true"
-              className="block shrink-0 w-8 sm:w-24 md:w-28 h-[3px] rounded-l-full"
-              style={{
-                background: "linear-gradient(90deg, #E8B34A 0%, #FFFFFF 100%)",
-                transformOrigin: "left",
-              }}
-              initial={shouldReduceMotion ? undefined : { scaleX: 0 }}
-              whileInView={shouldReduceMotion ? undefined : { scaleX: 1 }}
+              className="shrink-0"
+              style={{ transformOrigin: "right" }}
+              initial={shouldReduceMotion ? undefined : { opacity: 0, scaleX: 0 }}
+              whileInView={shouldReduceMotion ? undefined : { opacity: 1, scaleX: 1 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.7, ease: EASING }}
-            />
+            >
+              <Image
+                src="/triptypes/shape.svg"
+                alt=""
+                width={140}
+                height={15}
+                draggable={false}
+                className="w-16 sm:w-28 lg:w-[140px] h-auto select-none pointer-events-none"
+              />
+            </motion.div>
 
             <motion.h2
               className="whitespace-nowrap font-[family-name:var(--font-cormorant)] text-2xl sm:text-4xl lg:text-[56px] font-bold tracking-[0.08em] uppercase leading-none"
@@ -128,18 +88,24 @@ export default function BestTripsSection() {
               <span className="text-[#E8B34A] italic">{t.titlePart2 || "TRIPS"}</span>
             </motion.h2>
 
-            <motion.span
+            <motion.div
               aria-hidden="true"
-              className="block shrink-0 w-16 sm:w-24 md:w-28 h-[3px] rounded-r-full"
-              style={{
-                background: "linear-gradient(90deg, #FFFFFF 0%, #E8B34A 100%)",
-                transformOrigin: "right",
-              }}
-              initial={shouldReduceMotion ? undefined : { scaleX: 0 }}
-              whileInView={shouldReduceMotion ? undefined : { scaleX: 1 }}
+              className="shrink-0"
+              style={{ transformOrigin: "left" }}
+              initial={shouldReduceMotion ? undefined : { opacity: 0, scaleX: 0 }}
+              whileInView={shouldReduceMotion ? undefined : { opacity: 1, scaleX: 1 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.7, ease: EASING }}
-            />
+            >
+              <Image
+                src="/triptypes/shape.svg"
+                alt=""
+                width={140}
+                height={15}
+                draggable={false}
+                className="w-16 sm:w-28 lg:w-[140px] h-auto select-none pointer-events-none"
+              />
+            </motion.div>
           </div>
         </div>
 
@@ -156,13 +122,13 @@ export default function BestTripsSection() {
 
         {/* Loading Skeletons */}
         {isLoading && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[1, 2, 3].map((idx) => (
+          <div className="flex flex-wrap justify-center gap-8">
+            {[1, 2, 3, 4, 5, 6].map((idx) => (
               <div
                 key={idx}
-                className="bg-white rounded-[28px] overflow-hidden shadow-xl animate-pulse"
+                className="w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.34rem)] bg-white rounded-[28px] overflow-hidden shadow-xl animate-pulse"
               >
-                <div className="w-full h-64 sm:h-72 bg-gray-200" />
+                <div className="w-full aspect-[16/10] bg-gray-200" />
                 <div className="p-6 space-y-4">
                   <div className="h-4 bg-gray-200 rounded w-3/4" />
                   <div className="h-6 bg-gray-200 rounded w-full" />
@@ -192,19 +158,23 @@ export default function BestTripsSection() {
           </motion.div>
         )}
 
-        {/* 3 Trips Cards Grid */}
+        {/* Centered Trips Cards Layout (up to 6 trips) */}
         {!isLoading && bestTrips.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="flex flex-wrap justify-center items-stretch gap-8">
             {bestTrips.map((trip, index) => (
-              <BestTripCard
+              <div
                 key={trip.id}
-                trip={trip}
-                rawTrip={trips.find((t) => t.id === trip.id)}
-                index={index}
-                locale={locale}
-                dict={dict}
-                shouldReduceMotion={shouldReduceMotion}
-              />
+                className="w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.34rem)] flex"
+              >
+                <BestTripCard
+                  trip={trip}
+                  rawTrip={trips.find((t) => t.id === trip.id)}
+                  index={index}
+                  locale={locale}
+                  dict={dict}
+                  shouldReduceMotion={shouldReduceMotion}
+                />
+              </div>
             ))}
           </div>
         )}

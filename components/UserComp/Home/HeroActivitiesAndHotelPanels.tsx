@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
-import { FiCalendar, FiChevronDown, FiMapPin, FiSearch, FiTag, FiUsers } from "react-icons/fi";
 import { DestinationApiItem } from "@/models/destination";
 import { TripTypeItem } from "@/models/tripType";
+import { HeroFilterInput, HeroFilterSelect } from "./HeroFilterField";
 
 interface HeroActivitiesFieldsProps {
   destId?: number;
@@ -32,89 +32,54 @@ export function HeroActivitiesFields({
   tripTypes,
   t,
 }: HeroActivitiesFieldsProps) {
+  const destinationOptions = [
+    { value: "", label: t.allDestinations },
+    ...destinations.map((d) => ({ value: String(d.id), label: d.name })),
+  ];
+
+  const tripTypeOptions = [
+    { value: "", label: t.allTripTypes },
+    ...tripTypes.map((tt) => ({ value: String(tt.id), label: tt.name })),
+  ];
+
+  const categoryOptions = [
+    { value: "", label: t.allCategories },
+    { value: "1", label: t.categories.adventure },
+    { value: "2", label: t.categories.cultural },
+    { value: "3", label: t.categories.relaxation },
+    { value: "4", label: t.categories.family },
+    { value: "5", label: t.categories.romantic },
+  ];
+
   return (
     <>
-      <div className="relative">
-        <label className="block text-[10px] font-bold uppercase tracking-wider text-[#888888] mb-1">
-          {t.destinationLabel}
-        </label>
-        <div className="relative flex items-center">
-          <FiMapPin className="absolute left-3 w-4 h-4 text-[#013E51]/50 pointer-events-none" />
-          <select
-            value={destId !== undefined ? String(destId) : ""}
-            onChange={(e) => onDestChange(e.target.value ? Number(e.target.value) : undefined)}
-            className="w-full h-[52px] pl-9 pr-8 rounded-xl border border-[#888888]/30 bg-white text-xs sm:text-sm font-semibold text-[#013E51] appearance-none focus:outline-hidden focus:border-[#013E51] cursor-pointer"
-          >
-            <option value="">{t.allDestinations}</option>
-            {destinations.map((d) => (
-              <option key={d.id} value={d.id}>
-                {d.name}
-              </option>
-            ))}
-          </select>
-          <FiChevronDown className="absolute right-3 w-4 h-4 text-[#013E51]/50 pointer-events-none" />
-        </div>
-      </div>
+      <HeroFilterSelect
+        label={t.destinationLabel}
+        value={destId !== undefined ? String(destId) : ""}
+        onChange={(val) => onDestChange(val ? Number(val) : undefined)}
+        options={destinationOptions}
+      />
 
-      <div className="relative">
-        <label className="block text-[10px] font-bold uppercase tracking-wider text-[#888888] mb-1">
-          {t.tripTypeLabel}
-        </label>
-        <div className="relative flex items-center">
-          <FiTag className="absolute left-3 w-4 h-4 text-[#013E51]/50 pointer-events-none" />
-          <select
-            value={typeId !== undefined ? String(typeId) : ""}
-            onChange={(e) => onTypeChange(e.target.value ? Number(e.target.value) : undefined)}
-            className="w-full h-[52px] pl-9 pr-8 rounded-xl border border-[#888888]/30 bg-white text-xs sm:text-sm font-semibold text-[#013E51] appearance-none focus:outline-hidden focus:border-[#013E51] cursor-pointer"
-          >
-            <option value="">{t.allTripTypes}</option>
-            {tripTypes.map((tt) => (
-              <option key={tt.id} value={tt.id}>
-                {tt.name}
-              </option>
-            ))}
-          </select>
-          <FiChevronDown className="absolute right-3 w-4 h-4 text-[#013E51]/50 pointer-events-none" />
-        </div>
-      </div>
+      <HeroFilterSelect
+        label={t.tripTypeLabel}
+        value={typeId !== undefined ? String(typeId) : ""}
+        onChange={(val) => onTypeChange(val ? Number(val) : undefined)}
+        options={tripTypeOptions}
+      />
 
-      <div className="relative">
-        <label className="block text-[10px] font-bold uppercase tracking-wider text-[#888888] mb-1">
-          {t.categoryLabel}
-        </label>
-        <div className="relative flex items-center">
-          <FiTag className="absolute left-3 w-4 h-4 text-[#013E51]/50 pointer-events-none" />
-          <select
-            value={cat !== undefined ? String(cat) : ""}
-            onChange={(e) => onCatChange(e.target.value ? Number(e.target.value) : undefined)}
-            className="w-full h-[52px] pl-9 pr-8 rounded-xl border border-[#888888]/30 bg-white text-xs sm:text-sm font-semibold text-[#013E51] appearance-none focus:outline-hidden focus:border-[#013E51] cursor-pointer"
-          >
-            <option value="">{t.allCategories}</option>
-            <option value="1">{t.categories.adventure}</option>
-            <option value="2">{t.categories.cultural}</option>
-            <option value="3">{t.categories.relaxation}</option>
-            <option value="4">{t.categories.family}</option>
-            <option value="5">{t.categories.romantic}</option>
-          </select>
-          <FiChevronDown className="absolute right-3 w-4 h-4 text-[#013E51]/50 pointer-events-none" />
-        </div>
-      </div>
+      <HeroFilterSelect
+        label={t.categoryLabel}
+        value={cat !== undefined ? String(cat) : ""}
+        onChange={(val) => onCatChange(val ? Number(val) : undefined)}
+        options={categoryOptions}
+      />
 
-      <div className="relative">
-        <label className="block text-[10px] font-bold uppercase tracking-wider text-[#888888] mb-1">
-          {t.searchLabel}
-        </label>
-        <div className="relative flex items-center">
-          <FiSearch className="absolute left-3 w-4 h-4 text-[#013E51]/50 pointer-events-none" />
-          <input
-            type="text"
-            value={keyword}
-            onChange={(e) => onKeywordChange(e.target.value)}
-            placeholder={t.searchPlaceholder}
-            className="w-full h-[52px] pl-9 pr-3 rounded-xl border border-[#888888]/30 bg-white text-xs sm:text-sm font-semibold text-[#013E51] placeholder:text-[#013E51]/35 focus:outline-hidden focus:border-[#013E51]"
-          />
-        </div>
-      </div>
+      <HeroFilterInput
+        label={t.searchLabel}
+        value={keyword}
+        onChange={onKeywordChange}
+        placeholder={t.searchPlaceholder}
+      />
     </>
   );
 }
@@ -142,77 +107,48 @@ export function HeroAccommodationFields({
   onGuestsChange,
   t,
 }: HeroAccommodationFieldsProps) {
+  const rateOptions = [
+    { value: "", label: t.allRates },
+    { value: "5", label: t.fiveStars },
+    { value: "4", label: t.fourStars },
+    { value: "3", label: t.threeStars },
+  ];
+
+  const guestOptions = [
+    { value: "1", label: t.oneGuest },
+    { value: "2", label: t.twoGuests },
+    { value: "4", label: t.familyGuests },
+  ];
+
   return (
     <>
-      <div className="relative">
-        <label className="block text-[10px] font-bold uppercase tracking-wider text-[#888888] mb-1">
-          {t.destinationLabel}
-        </label>
-        <div className="relative flex items-center">
-          <FiMapPin className="absolute left-3 w-4 h-4 text-[#013E51]/50 pointer-events-none" />
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => onQueryChange(e.target.value)}
-            placeholder={t.destinationPlaceholder}
-            className="w-full h-[52px] pl-9 pr-3 rounded-xl border border-[#888888]/30 bg-white text-xs sm:text-sm font-semibold text-[#013E51] placeholder:text-[#013E51]/35 focus:outline-hidden focus:border-[#013E51]"
-          />
-        </div>
-      </div>
+      <HeroFilterInput
+        label={t.destinationLabel}
+        value={query}
+        onChange={onQueryChange}
+        placeholder={t.destinationPlaceholder}
+      />
 
-      <div className="relative">
-        <label className="block text-[10px] font-bold uppercase tracking-wider text-[#888888] mb-1">
-          {t.rateLabel}
-        </label>
-        <div className="relative flex items-center">
-          <FiTag className="absolute left-3 w-4 h-4 text-[#013E51]/50 pointer-events-none" />
-          <select
-            value={rate !== undefined ? String(rate) : ""}
-            onChange={(e) => onRateChange(e.target.value ? Number(e.target.value) : undefined)}
-            className="w-full h-[52px] pl-9 pr-8 rounded-xl border border-[#888888]/30 bg-white text-xs sm:text-sm font-semibold text-[#013E51] appearance-none focus:outline-hidden focus:border-[#013E51] cursor-pointer"
-          >
-            <option value="">{t.allRates}</option>
-            <option value="5">{t.fiveStars}</option>
-            <option value="4">{t.fourStars}</option>
-            <option value="3">{t.threeStars}</option>
-          </select>
-          <FiChevronDown className="absolute right-3 w-4 h-4 text-[#013E51]/50 pointer-events-none" />
-        </div>
-      </div>
+      <HeroFilterSelect
+        label={t.rateLabel}
+        value={rate !== undefined ? String(rate) : ""}
+        onChange={(val) => onRateChange(val ? Number(val) : undefined)}
+        options={rateOptions}
+      />
 
-      <div className="relative">
-        <label className="block text-[10px] font-bold uppercase tracking-wider text-[#888888] mb-1">
-          {t.checkInLabel}
-        </label>
-        <div className="relative flex items-center">
-          <FiCalendar className="absolute left-3 w-4 h-4 text-[#013E51]/50 pointer-events-none" />
-          <input
-            type="date"
-            value={checkIn}
-            onChange={(e) => onCheckInChange(e.target.value)}
-            className="w-full h-[52px] pl-9 pr-3 rounded-xl border border-[#888888]/30 bg-white text-xs sm:text-sm font-semibold text-[#013E51] focus:outline-hidden focus:border-[#013E51] cursor-pointer"
-          />
-        </div>
-      </div>
+      <HeroFilterInput
+        label={t.checkInLabel}
+        type="date"
+        value={checkIn}
+        onChange={onCheckInChange}
+      />
 
-      <div className="relative">
-        <label className="block text-[10px] font-bold uppercase tracking-wider text-[#888888] mb-1">
-          {t.guestsLabel}
-        </label>
-        <div className="relative flex items-center">
-          <FiUsers className="absolute left-3 w-4 h-4 text-[#013E51]/50 pointer-events-none" />
-          <select
-            value={guests}
-            onChange={(e) => onGuestsChange(e.target.value)}
-            className="w-full h-[52px] pl-9 pr-8 rounded-xl border border-[#888888]/30 bg-white text-xs sm:text-sm font-semibold text-[#013E51] appearance-none focus:outline-hidden focus:border-[#013E51] cursor-pointer"
-          >
-            <option value="1">{t.oneGuest}</option>
-            <option value="2">{t.twoGuests}</option>
-            <option value="4">{t.familyGuests}</option>
-          </select>
-          <FiChevronDown className="absolute right-3 w-4 h-4 text-[#013E51]/50 pointer-events-none" />
-        </div>
-      </div>
+      <HeroFilterSelect
+        label={t.guestsLabel}
+        value={guests}
+        onChange={onGuestsChange}
+        options={guestOptions}
+      />
     </>
   );
 }

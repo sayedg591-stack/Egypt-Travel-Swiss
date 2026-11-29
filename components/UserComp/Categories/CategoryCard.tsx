@@ -7,14 +7,12 @@ import { FiArrowRight } from "react-icons/fi";
 import { TripTypeItem } from "@/models/tripType";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
+import NoImagePlaceholder from "@/components/UserComp/Common/NoImagePlaceholder";
 
 interface CategoryCardProps {
   category: TripTypeItem;
   index?: number;
 }
-
-const DEFAULT_IMAGE =
-  "/Categories/36bf881bb9fc58e52b50ea73b83f231c3c116bd4.jpg";
 
 const BRAND_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -25,9 +23,8 @@ export default function CategoryCard({
   const { locale } = useLocale();
   const shouldReduce = useReducedMotion();
 
-  const imageSrc = category.imageUrl
-    ? resolveApiImageUrl(category.imageUrl)
-    : DEFAULT_IMAGE;
+  const hasImage = Boolean(category.imageUrl);
+  const imageSrc = hasImage ? resolveApiImageUrl(category.imageUrl!) : "";
 
   return (
     <motion.div
@@ -50,13 +47,17 @@ export default function CategoryCard({
         className="group relative block w-full aspect-[1/1.15] min-h-[420px] sm:min-h-[460px] xl:min-h-[520px] rounded-[22px] sm:rounded-[28px] overflow-hidden border-[2.5px] sm:border-[3px] border-[#E8B34A] shadow-[0px_10px_30px_rgba(1,62,81,0.14)] hover:shadow-[0px_20px_45px_rgba(1,62,81,0.25)] transition-all duration-300"
       >
         {/* Background Category Image */}
-        <Image
-          src={imageSrc}
-          alt={category.name}
-          fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-106"
-        />
+        {hasImage ? (
+          <Image
+            src={imageSrc}
+            alt={category.name}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-106"
+          />
+        ) : (
+          <NoImagePlaceholder className="absolute inset-0" />
+        )}
 
         {/* Deep Teal Gradient Overlay matching Figma specification */}
         <div

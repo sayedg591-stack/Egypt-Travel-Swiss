@@ -22,15 +22,17 @@ export default function TripOnContactNotice({
         {dict.whatsappFullPriceNotice ||
           "Please contact us on WhatsApp to know the full price."}
       </p>
-      <a
-        href={whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="w-full py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold shadow-xs transition-colors flex items-center justify-center gap-2"
-      >
-        <FaWhatsapp className="w-4 h-4" />
-        <span>{dict.contactOnWhatsapp || "Contact on WhatsApp"}</span>
-      </a>
+      {whatsappUrl && (
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="w-full py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold shadow-xs transition-colors flex items-center justify-center gap-2"
+        >
+          <FaWhatsapp className="w-4 h-4" />
+          <span>{dict.contactOnWhatsapp || "Contact on WhatsApp"}</span>
+        </a>
+      )}
     </div>
   );
 }

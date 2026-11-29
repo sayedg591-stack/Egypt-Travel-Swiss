@@ -5,11 +5,19 @@ import { FiPhone, FiMail, FiClock, FiMessageCircle } from "react-icons/fi";
 import { motion, useReducedMotion } from "framer-motion";
 import { toast } from "sonner";
 import { useLocale } from "@/shared/providers/LocaleProvider";
+import { toDialDigits, useSiteSettings } from "@/features/settings/useSettings";
 
 export default function ContactInfoCards() {
   const { dictionary: dict } = useLocale();
   const c = dict.contact.cards;
   const reduced = useReducedMotion();
+  const settings = useSiteSettings();
+
+  const whatsappNumber = settings.whatsapp_number;
+  const whatsappDigits = toDialDigits(whatsappNumber);
+  const phoneNumber = settings.phone_number;
+  const phoneDigits = toDialDigits(phoneNumber);
+  const email = settings.email;
 
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
@@ -37,66 +45,70 @@ export default function ContactInfoCards() {
     <section className="w-full">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6 items-stretch">
         {/* Card 1: WhatsApp */}
-        <motion.div {...cardVariant(0)} className="bg-white rounded-[20px] p-7 sm:p-5 lg:p-8 border border-[#E8B34A] flex flex-col justify-between h-full min-h-[158px]">
-          <div className="flex items-center gap-2">
-            <FiMessageCircle className="w-4 h-4 text-[#E8B34A]" />
-            <span className="font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-[0.14em] text-[#013E51]">
-              {c.whatsapp}
-            </span>
-          </div>
+        {whatsappDigits && (
+          <motion.div {...cardVariant(0)} className="bg-white rounded-[20px] p-7 sm:p-5 lg:p-8 border border-[#E8B34A] flex flex-col justify-between h-full min-h-[158px]">
+            <div className="flex items-center gap-2">
+              <FiMessageCircle className="w-4 h-4 text-[#E8B34A]" />
+              <span className="font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-[0.14em] text-[#013E51]">
+                {c.whatsapp}
+              </span>
+            </div>
 
-          <p className="font-[family-name:var(--font-lato)] text-base sm:text-[17px] font-bold text-[#000000] leading-snug">
-            +20 100 482 9104
-          </p>
+            <p className="font-[family-name:var(--font-lato)] text-base sm:text-[17px] font-bold text-[#000000] leading-snug">
+              {whatsappNumber}
+            </p>
 
-          <div className="flex items-center gap-2 min-h-[30px]">
-            <a
-              href="https://wa.me/201004829104"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-[#013E51] text-white rounded-full px-4 py-1.5 text-xs font-semibold hover:bg-[#024f68] transition-colors inline-flex items-center justify-center"
-            >
-              {c.chat}
-            </a>
-            <button
-              type="button"
-              onClick={() => handleCopy("+20 100 482 9104", c.whatsapp, "wa")}
-              className="bg-[#F7EDE1] text-[#013E51] rounded-full px-4 py-1.5 text-xs font-semibold hover:bg-[#ebd9c7] transition-colors cursor-pointer inline-flex items-center justify-center"
-            >
-              {copiedKey === "wa" ? c.copied : c.copy}
-            </button>
-          </div>
-        </motion.div>
+            <div className="flex items-center gap-2 min-h-[30px]">
+              <a
+                href={`https://wa.me/${whatsappDigits}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-[#013E51] text-white rounded-full px-4 py-1.5 text-xs font-semibold hover:bg-[#024f68] transition-colors inline-flex items-center justify-center"
+              >
+                {c.chat}
+              </a>
+              <button
+                type="button"
+                onClick={() => handleCopy(whatsappNumber, c.whatsapp, "wa")}
+                className="bg-[#F7EDE1] text-[#013E51] rounded-full px-4 py-1.5 text-xs font-semibold hover:bg-[#ebd9c7] transition-colors cursor-pointer inline-flex items-center justify-center"
+              >
+                {copiedKey === "wa" ? c.copied : c.copy}
+              </button>
+            </div>
+          </motion.div>
+        )}
 
         {/* Card 2: Phone */}
-        <motion.div {...cardVariant(1)} className="bg-white rounded-[20px] p-7 sm:p-5 lg:p-8 border border-[#E8B34A] flex flex-col justify-between h-full min-h-[158px]">
-          <div className="flex items-center gap-2">
-            <FiPhone className="w-4 h-4 text-[#E8B34A]" />
-            <span className="font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-[0.14em] text-[#013E51]">
-              {c.phone}
-            </span>
-          </div>
+        {phoneDigits && (
+          <motion.div {...cardVariant(1)} className="bg-white rounded-[20px] p-7 sm:p-5 lg:p-8 border border-[#E8B34A] flex flex-col justify-between h-full min-h-[158px]">
+            <div className="flex items-center gap-2">
+              <FiPhone className="w-4 h-4 text-[#E8B34A]" />
+              <span className="font-[family-name:var(--font-lato)] text-xs font-bold uppercase tracking-[0.14em] text-[#013E51]">
+                {c.phone}
+              </span>
+            </div>
 
-          <p className="font-[family-name:var(--font-lato)] text-base sm:text-[17px] font-bold text-[#000000] leading-snug">
-            +20 65 344 8210
-          </p>
+            <p className="font-[family-name:var(--font-lato)] text-base sm:text-[17px] font-bold text-[#000000] leading-snug">
+              {phoneNumber}
+            </p>
 
-          <div className="flex items-center gap-2 min-h-[30px]">
-            <a
-              href="tel:+20653448210"
-              className="bg-[#013E51] text-white rounded-full px-4 py-1.5 text-xs font-semibold hover:bg-[#024f68] transition-colors inline-flex items-center justify-center"
-            >
-              {c.call}
-            </a>
-            <button
-              type="button"
-              onClick={() => handleCopy("+20 65 344 8210", c.phone, "phone")}
-              className="bg-[#F7EDE1] text-[#013E51] rounded-full px-4 py-1.5 text-xs font-semibold hover:bg-[#ebd9c7] transition-colors cursor-pointer inline-flex items-center justify-center"
-            >
-              {copiedKey === "phone" ? c.copied : c.copy}
-            </button>
-          </div>
-        </motion.div>
+            <div className="flex items-center gap-2 min-h-[30px]">
+              <a
+                href={`tel:+${phoneDigits}`}
+                className="bg-[#013E51] text-white rounded-full px-4 py-1.5 text-xs font-semibold hover:bg-[#024f68] transition-colors inline-flex items-center justify-center"
+              >
+                {c.call}
+              </a>
+              <button
+                type="button"
+                onClick={() => handleCopy(phoneNumber, c.phone, "phone")}
+                className="bg-[#F7EDE1] text-[#013E51] rounded-full px-4 py-1.5 text-xs font-semibold hover:bg-[#ebd9c7] transition-colors cursor-pointer inline-flex items-center justify-center"
+              >
+                {copiedKey === "phone" ? c.copied : c.copy}
+              </button>
+            </div>
+          </motion.div>
+        )}
 
         {/* Card 3: Email */}
         <motion.div {...cardVariant(2)} className="bg-white rounded-[20px] p-7 sm:p-5 lg:p-8 border border-[#E8B34A] flex flex-col justify-between h-full min-h-[158px]">
@@ -108,23 +120,25 @@ export default function ContactInfoCards() {
           </div>
 
           <p className="font-[family-name:var(--font-lato)] text-base sm:text-[17px] font-bold text-[#000000] leading-snug truncate">
-            hello@egyptdreams.com
+            {email || "-"}
           </p>
 
           <div className="flex items-center gap-2 min-h-[30px]">
             <a
-              href="mailto:hello@egyptdreams.com"
+              href={email ? `mailto:${email}` : "#"}
               className="bg-[#013E51] text-white rounded-full px-4 py-1.5 text-xs font-semibold hover:bg-[#024f68] transition-colors inline-flex items-center justify-center"
             >
               {c.email}
             </a>
-            <button
-              type="button"
-              onClick={() => handleCopy("hello@egyptdreams.com", c.email, "email")}
-              className="bg-[#F7EDE1] text-[#013E51] rounded-full px-4 py-1.5 text-xs font-semibold hover:bg-[#ebd9c7] transition-colors cursor-pointer inline-flex items-center justify-center"
-            >
-              {copiedKey === "email" ? c.copied : c.copy}
-            </button>
+            {email && (
+              <button
+                type="button"
+                onClick={() => handleCopy(email, c.email, "email")}
+                className="bg-[#F7EDE1] text-[#013E51] rounded-full px-4 py-1.5 text-xs font-semibold hover:bg-[#ebd9c7] transition-colors cursor-pointer inline-flex items-center justify-center"
+              >
+                {copiedKey === "email" ? c.copied : c.copy}
+              </button>
+            )}
           </div>
         </motion.div>
 

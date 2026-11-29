@@ -77,7 +77,7 @@ export default function HeroSearchBar() {
   return (
     <div className="w-full max-w-[1320px] mx-auto">
       {/* Category Tabs */}
-      <div className="flex w-fit max-w-full items-center gap-1.5 sm:gap-2 overflow-x-auto bg-white rounded-[20px] sm:rounded-t-[24px] sm:rounded-b-none px-3 sm:px-4 pt-2 pb-0">
+      <div className="flex w-fit max-w-full items-center gap-2 sm:gap-3 overflow-x-auto bg-white rounded-[20px] sm:rounded-t-[24px] sm:rounded-b-none px-4 sm:px-5 pt-3 pb-3">
         {TAB_IDS.map((id) => {
           const isActive = activeTab === id;
           return (
@@ -86,7 +86,7 @@ export default function HeroSearchBar() {
               type="button"
               whileTap={shouldReduce ? undefined : { scale: 0.96 }}
               onClick={() => setActiveTab(id)}
-              className={`shrink-0 px-3.5 sm:px-5 h-[38px] sm:h-[42px] rounded-full text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
+              className={`shrink-0 px-4 sm:px-6 h-[44px] sm:h-[48px] rounded-full text-sm sm:text-[15px] font-semibold transition-all whitespace-nowrap cursor-pointer ${
                 isActive
                   ? "bg-[#013E51] text-white shadow-xs"
                   : "text-[#013E51] hover:text-[#E8B34A]"
@@ -99,10 +99,10 @@ export default function HeroSearchBar() {
       </div>
 
       {/* Main Search Filter Form Card */}
-      <div className="bg-white rounded-[24px] sm:rounded-b-[24px] sm:rounded-tr-[24px] sm:rounded-tl-none p-4 sm:p-[18px] shadow-[0px_16px_40px_0px_rgba(0,0,0,0.14)]">
+      <div className="bg-white rounded-[24px] sm:rounded-b-[24px] sm:rounded-tr-[24px] sm:rounded-tl-none p-5 sm:px-6 sm:py-[22px] shadow-[0px_16px_40px_0px_rgba(0,0,0,0.14)]">
         <form
           onSubmit={handleSearch}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 items-end"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 xl:grid-cols-[repeat(4,252px)_1fr] gap-3 sm:gap-4 items-center"
         >
           {activeTab === "activities" && (
             <HeroActivitiesFields
@@ -169,7 +169,7 @@ export default function HeroSearchBar() {
             type="submit"
             whileHover={shouldReduce ? undefined : { scale: 1.02 }}
             whileTap={shouldReduce ? undefined : { scale: 0.98 }}
-            className="w-full h-[52px] rounded-xl bg-[#E8B34A] hover:bg-[#d8a339] text-[#013E51] font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors flex items-center justify-center cursor-pointer shadow-sm"
+            className="w-full h-[59px] rounded-[16px] bg-[#E8B34A] hover:bg-[#d8a339] text-[#013E51] font-bold text-sm sm:text-base transition-colors flex items-center justify-center cursor-pointer shadow-sm"
           >
             {getSubmitText()}
           </motion.button>

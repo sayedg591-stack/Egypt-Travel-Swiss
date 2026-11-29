@@ -5,6 +5,7 @@ import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { FaFacebookF, FaInstagram, FaTiktok } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { useLocale } from "@/shared/providers/LocaleProvider";
+import { useSiteSettings } from "@/features/settings/useSettings";
 
 const BRAND_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -41,6 +42,7 @@ const bottomVariants: Variants = {
 export default function Footer() {
   const { locale, dictionary: dict } = useLocale();
   const shouldReduce = useReducedMotion();
+  const settings = useSiteSettings();
 
   const exploreLinks = [
     { label: dict.footer.links.home, href: `/${locale}` },
@@ -64,11 +66,11 @@ export default function Footer() {
   ];
 
   const socialLinks = [
-    { label: "Facebook", href: "https://facebook.com", icon: FaFacebookF },
-    { label: "Instagram", href: "https://instagram.com", icon: FaInstagram },
-    { label: "X", href: "https://x.com", icon: FaXTwitter },
-    { label: "TikTok", href: "https://tiktok.com", icon: FaTiktok },
-  ];
+    { label: "Facebook", href: settings.facebook_url, icon: FaFacebookF },
+    { label: "Instagram", href: settings.instagram_url, icon: FaInstagram },
+    { label: "X", href: settings.x_url, icon: FaXTwitter },
+    { label: "TikTok", href: settings.tiktok_url, icon: FaTiktok },
+  ].filter((s) => Boolean(s.href));
 
   return (
     <footer className="w-full bg-[#013E51] text-white">
@@ -170,41 +172,43 @@ export default function Footer() {
           </motion.div>
 
           {/* Follow Us Column */}
-          <motion.div
-            custom={0.26}
-            variants={shouldReduce ? undefined : columnVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-40px" }}
-            className="col-span-2 sm:col-span-1 lg:col-span-2 space-y-4"
-          >
-            <h3 className="font-[family-name:var(--font-lato)] text-base font-semibold text-[#E8B34A]">
-              {dict.footer.followUs}
-            </h3>
-            <div className="flex items-center gap-3">
-              {socialLinks.map((s, i) => {
-                const IconComponent = s.icon;
-                return (
-                  <motion.a
-                    key={s.label}
-                    custom={i}
-                    variants={shouldReduce ? undefined : socialVariants}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, margin: "-40px" }}
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Follow us on ${s.label}`}
-                    whileHover={shouldReduce ? undefined : { scale: 1.1, transition: { duration: 0.15 } }}
-                    className="w-10 h-10 rounded-full border border-white/60 hover:border-[#E8B34A] text-white hover:text-[#E8B34A] flex items-center justify-center transition-colors"
-                  >
-                    <IconComponent className="w-4 h-4" />
-                  </motion.a>
-                );
-              })}
-            </div>
-          </motion.div>
+          {socialLinks.length > 0 && (
+            <motion.div
+              custom={0.26}
+              variants={shouldReduce ? undefined : columnVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-40px" }}
+              className="col-span-2 sm:col-span-1 lg:col-span-2 space-y-4"
+            >
+              <h3 className="font-[family-name:var(--font-lato)] text-base font-semibold text-[#E8B34A]">
+                {dict.footer.followUs}
+              </h3>
+              <div className="flex items-center gap-3">
+                {socialLinks.map((s, i) => {
+                  const IconComponent = s.icon;
+                  return (
+                    <motion.a
+                      key={s.label}
+                      custom={i}
+                      variants={shouldReduce ? undefined : socialVariants}
+                      initial="hidden"
+                      whileInView="visible"
+                      viewport={{ once: true, margin: "-40px" }}
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Follow us on ${s.label}`}
+                      whileHover={shouldReduce ? undefined : { scale: 1.1, transition: { duration: 0.15 } }}
+                      className="w-10 h-10 rounded-full border border-white/60 hover:border-[#E8B34A] text-white hover:text-[#E8B34A] flex items-center justify-center transition-colors"
+                    >
+                      <IconComponent className="w-4 h-4" />
+                    </motion.a>
+                  );
+                })}
+              </div>
+            </motion.div>
+          )}
         </div>
 
         {/* Horizontal Divider */}

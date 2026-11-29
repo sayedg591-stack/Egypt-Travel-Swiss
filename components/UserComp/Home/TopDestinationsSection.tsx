@@ -9,6 +9,7 @@ import { useLocale } from "@/shared/providers/LocaleProvider";
 import { useDestinationsQuery } from "@/features/destinations/useDestinations";
 import { localeToBackendLanguage } from "@/shared/utils/localeToBackendLanguage";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
+import TopDestinationsDecorations from "./TopDestinationsDecorations";
 
 const DEFAULT_IMAGE =
   "/home/destnation/5b4d6afe2ce17f5d0136422bb6f1990407152f95.jpg";
@@ -42,17 +43,6 @@ export default function TopDestinationsSection() {
     },
   });
 
-  const lineVariant = (delay: number, direction: "left" | "right") => ({
-    initial: { opacity: 0, scaleX: 0, transformOrigin: direction },
-    whileInView: { opacity: 1, scaleX: 1 },
-    viewport: { once: true, margin: "-60px" },
-    transition: {
-      duration: reduced ? 0.1 : 0.7,
-      delay: reduced ? 0 : delay,
-      ease: EASE,
-    },
-  });
-
   const cardVariant = (index: number) => ({
     initial: { opacity: 0, y: reduced ? 0 : 30 },
     whileInView: { opacity: 1, y: 0 },
@@ -65,54 +55,32 @@ export default function TopDestinationsSection() {
   });
 
   return (
-    <section className="relative w-full py-16 sm:py-20 lg:py-14 bg-white overflow-hidden">
-      {/* Mountain Watermark (Top-Left): Subtle outline accent on left edge */}
-      <motion.div
-        initial={{ opacity: 0, x: reduced ? 0 : -20 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: reduced ? 0.1 : 0.8, ease: EASE }}
-        className="absolute left-0 top-12 sm:top-14 md:top-16 lg:top-18 w-[140px] sm:w-[170px] md:w-[200px] lg:w-[230px] pointer-events-none z-0"
-      >
-        <Image
-          src="/home/destnation/Gemini_Generated_Image_k0fqckk0fqckk0fq-removebg-preview 1.svg"
-          alt=""
-          width={230}
-          height={139}
-          className="w-full h-auto object-contain"
-        />
-      </motion.div>
-
-      {/* Sun Watermark (Top-Right): Delicate half-sun on right edge */}
-      <motion.div
-        initial={{ opacity: 0, x: reduced ? 0 : 20 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: reduced ? 0.1 : 0.8, ease: EASE }}
-        className="absolute right-0 top-6 sm:top-8 md:top-10 lg:top-12 w-[32px] sm:w-[40px] md:w-[48px] lg:w-[56px] pointer-events-none z-0"
-      >
-        <Image
-          src="/home/destnation/garden_sun-fill-16.svg"
-          alt=""
-          width={56}
-          height={106}
-          className="w-full h-auto object-contain"
-        />
-      </motion.div>
+    <section className="relative w-full pt-20 pb-24 sm:py-16 lg:py-20 bg-white overflow-hidden">
+      <TopDestinationsDecorations />
 
       {/* Main Content Container */}
-      <div className="relative z-10 max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
-        {/* Section Title with Decorative Lines */}
+      <div className="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-16">
+        {/* Section Title with Decorative SVG Lines */}
         <div className="text-center mb-2">
-          <div className="inline-flex flex-nowrap items-center justify-center gap-2 sm:gap-4 lg:gap-6">
-            <motion.span
-              {...lineVariant(0, "right")}
+          <div className="inline-flex flex-nowrap items-center justify-center gap-3 sm:gap-5 lg:gap-6">
+            <motion.div
               aria-hidden="true"
-              className="block shrink-0 w-8 sm:w-24 md:w-28 h-[3px] rounded-l-full"
-              style={{
-                background: "linear-gradient(to right, #013E51, transparent)",
-              }}
-            />
+              className="shrink-0"
+              style={{ transformOrigin: "right" }}
+              initial={reduced ? undefined : { opacity: 0, scaleX: 0 }}
+              whileInView={reduced ? undefined : { opacity: 1, scaleX: 1 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: reduced ? 0.1 : 0.7, ease: EASE }}
+            >
+              <Image
+                src="/triptypes/shape.svg"
+                alt=""
+                width={140}
+                height={15}
+                draggable={false}
+                className="w-16 sm:w-28 lg:w-[140px] h-auto select-none pointer-events-none"
+              />
+            </motion.div>
 
             <motion.h2
               {...headerVariant(0.2)}
@@ -121,14 +89,24 @@ export default function TopDestinationsSection() {
               {dict.homePage?.topDestinations?.heading || "Top Destinations"}
             </motion.h2>
 
-            <motion.span
-              {...lineVariant(0, "left")}
+            <motion.div
               aria-hidden="true"
-              className="block shrink-0 w-8 sm:w-24 md:w-28 h-[3px] rounded-r-full"
-              style={{
-                background: "linear-gradient(to left, #013E51, transparent)",
-              }}
-            />
+              className="shrink-0"
+              style={{ transformOrigin: "left" }}
+              initial={reduced ? undefined : { opacity: 0, scaleX: 0 }}
+              whileInView={reduced ? undefined : { opacity: 1, scaleX: 1 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: reduced ? 0.1 : 0.7, ease: EASE }}
+            >
+              <Image
+                src="/triptypes/shape.svg"
+                alt=""
+                width={140}
+                height={15}
+                draggable={false}
+                className="w-16 sm:w-28 lg:w-[140px] h-auto select-none pointer-events-none"
+              />
+            </motion.div>
           </div>
         </div>
 
@@ -143,7 +121,7 @@ export default function TopDestinationsSection() {
         {/* View All Destinations Link */}
         <motion.div
           {...headerVariant(0.4)}
-          className="flex justify-start sm:justify-end mb-4 sm:mb-5"
+          className="flex justify-end mb-4 sm:mb-5"
         >
           <Link
             href={`/${locale}/destinations`}
@@ -154,58 +132,8 @@ export default function TopDestinationsSection() {
           </Link>
         </motion.div>
 
-        {/* Cards Wrapper with Anchored Watermarks */}
+        {/* Cards Wrapper */}
         <div className="relative">
-          {/* Camel Watermark (Center): Small delicate line art resting above the gap */}
-          <motion.div
-            initial={{ opacity: 0, y: reduced ? 0 : -10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: reduced ? 0.1 : 0.6, delay: 0.3, ease: EASE }}
-            className="hidden sm:block absolute -top-8 sm:-top-9 md:-top-10 lg:-top-11 left-1/2 -translate-x-1/2 w-[64px] sm:w-[76px] md:w-[86px] lg:w-[96px] pointer-events-none z-0"
-          >
-            <Image
-              src="/home/destnation/camal.svg"
-              alt=""
-              width={96}
-              height={67}
-              className="w-full h-auto object-contain"
-            />
-          </motion.div>
-
-          {/* Palm Tree (Bottom-Left): Small silhouette accent */}
-          <motion.div
-            initial={{ opacity: 0, y: reduced ? 0 : 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: reduced ? 0.1 : 0.7, delay: 0.5, ease: EASE }}
-            className="hidden md:block absolute -bottom-15 left-2 sm:-bottom-0 md:-bottom-7 lg:-bottom-15 -left-29 sm:-left-29 md:left-2 lg:-left-29 w-[80px] sm:w-[95px] md:w-[110px] lg:w-[125px] pointer-events-none z-0"
-          >
-            <Image
-              src="/home/destnation/Vector.svg"
-              alt=""
-              width={125}
-              height={136}
-              className="w-full h-auto object-contain"
-            />
-          </motion.div>
-
-          {/* Palm Tree (Bottom-Right): Small silhouette accent, mirrored */}
-          <motion.div
-            initial={{ opacity: 0, y: reduced ? 0 : 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: reduced ? 0.1 : 0.7, delay: 0.6, ease: EASE }}
-            className="hidden md:block absolute -bottom-15 sm:-bottom-12 md:-bottom-12 lg:-bottom-15 -right-29 sm:-right-3 md:-right-4 lg:-right-29 w-[80px] sm:w-[95px] md:w-[110px] lg:w-[125px] pointer-events-none z-0 scale-x-[-1]"
-          >
-            <Image
-              src="/home/destnation/Vector.svg"
-              alt=""
-              width={125}
-              height={136}
-              className="w-full h-auto object-contain"
-            />
-          </motion.div>
 
           {/* Loading Skeleton */}
           {isLoading && (

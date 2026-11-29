@@ -1,5 +1,16 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import TripsPage from "@/components/UserComp/Trips/TripsPage";
+import { getLocalizedRouteMetadata } from "@/shared/utils/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ local: string }>;
+}): Promise<Metadata> {
+  const { local } = await params;
+  return getLocalizedRouteMetadata(local, "trips", "/trips");
+}
 
 export default function TripsRoute() {
   return (

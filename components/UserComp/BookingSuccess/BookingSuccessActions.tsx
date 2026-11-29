@@ -3,12 +3,12 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { FaWhatsapp } from "react-icons/fa";
 import { useLocale } from "@/shared/providers/LocaleProvider";
+import { toDialDigits, useSiteSettings } from "@/features/settings/useSettings";
 
 interface BookingSuccessActionsProps {
   bookingTitle?: string;
 }
 
-const CONCIERGE_WHATSAPP_NUMBER = "201063084594";
 const BRAND_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export default function BookingSuccessActions({
@@ -17,10 +17,16 @@ export default function BookingSuccessActions({
   const { dictionary: dict } = useLocale();
   const shouldReduce = useReducedMotion();
   const t = dict.bookingSuccess.actions;
+  const settings = useSiteSettings();
+  const conciergeDigits = toDialDigits(settings.whatsapp_concierge_number);
+
+  if (!conciergeDigits) {
+    return null;
+  }
 
   const rawMessage = t.defaultInquiry.replace("{title}", bookingTitle || "Egypt Experience");
   const encodedMessage = encodeURIComponent(rawMessage);
-  const whatsAppUrl = `https://wa.me/${CONCIERGE_WHATSAPP_NUMBER}?text=${encodedMessage}`;
+  const whatsAppUrl = `https://wa.me/${conciergeDigits}?text=${encodedMessage}`;
 
   return (
     <motion.div

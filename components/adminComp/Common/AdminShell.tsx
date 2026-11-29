@@ -84,7 +84,7 @@ export default function AdminShell({
                   {eyebrow}
                 </span>
               )}
-              <h1 className="font-[family-name:var(--font-cormorant)] text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#013E51] leading-tight">
+              <h1 className="font-[family-name:var(--font-lato)] text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#013E51] leading-tight">
                 {title}
               </h1>
               {subtitle && (

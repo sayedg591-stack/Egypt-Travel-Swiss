@@ -7,6 +7,7 @@ import { FiCheck, FiImage, FiChevronDown, FiChevronUp } from "react-icons/fi";
 import { ServiceApiItem } from "@/models/service";
 import { Dictionary } from "@/features/i18n/i18nConfig";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
+import NoImagePlaceholder from "@/components/UserComp/Common/NoImagePlaceholder";
 
 interface TripServicesSelectorProps {
   services: ServiceApiItem[];
@@ -15,15 +16,14 @@ interface TripServicesSelectorProps {
   dict: Dictionary["tripDetails"];
 }
 
-const FALLBACK_IMAGE = "/home/Categories/5af697b0125109949149af917bc7716385d9cf04.png";
-
-export default function TripServicesSelector({
-  services = [],
+export default function TripServicesSelector({  services = [],
   selectedServiceIds = [],
   onToggleService,
   dict,
 }: TripServicesSelectorProps) {
   const [expandedServiceId, setExpandedServiceId] = useState<number | null>(null);
+  const [thumbErrors, setThumbErrors] = useState<Record<number, boolean>>({});
+  const [galleryErrors, setGalleryErrors] = useState<Record<string, boolean>>({});
   const shouldReduce = useReducedMotion();
 
   if (!services || services.length === 0) return null;
@@ -52,7 +52,8 @@ export default function TripServicesSelector({
           const isSelected = selectedServiceIds.includes(service.id);
           const isExpanded = expandedServiceId === service.id;
           const firstImg = service.images?.[0]?.imageUrl;
-          const imageSrc = firstImg ? resolveApiImageUrl(firstImg) : FALLBACK_IMAGE;
+          const hasThumb = Boolean(firstImg) && !thumbErrors[service.id];
+          const thumbSrc = firstImg ? resolveApiImageUrl(firstImg) : "";
           const validImages = service.images && service.images.length > 0 ? service.images : [];
 
           return (
@@ -73,25 +74,19 @@ export default function TripServicesSelector({
                   {/* Thumbnail & Gallery Toggle */}
                   <div className="flex flex-col items-center shrink-0">
                     <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-slate-100 border border-gray-200">
-                      {imageSrc ? (
+                      {hasThumb ? (
                         <Image
-                          src={imageSrc}
+                          src={thumbSrc}
                           alt={service.name}
                           fill
                           sizes="80px"
                           className="object-cover"
-                          onError={(e) => {
-                            const target = e.currentTarget;
-                            if (!target.src.includes("5af697b0")) {
-                              target.src = FALLBACK_IMAGE;
-                            }
-                          }}
+                          onError={() =>
+                            setThumbErrors((prev) => ({ ...prev, [service.id]: true }))
+                          }
                         />
                       ) : (
-                        <div className="w-full h-full flex flex-col items-center justify-center text-gray-400 bg-slate-50">
-                          <FiImage className="w-5 h-5 text-gray-300" />
-                          <span className="text-[9px] text-gray-400 mt-0.5">No image</span>
-                        </div>
+                        <NoImagePlaceholder className="absolute inset-0" />
                       )}
                     </div>
                     <button
@@ -156,26 +151,32 @@ export default function TripServicesSelector({
 
                       {validImages.length > 0 ? (
                         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 pt-1">
-                          {validImages.map((img, idx) => (
-                            <div
-                              key={img.id || idx}
-                              className="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-white border border-[#E8B34A]/30 shadow-2xs group"
-                            >
-                              <Image
-                                src={resolveApiImageUrl(img.imageUrl) || FALLBACK_IMAGE}
-                                alt={`${service.name} ${idx + 1}`}
-                                fill
-                                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 200px"
-                                className="object-cover transition-transform duration-500 group-hover:scale-105"
-                                onError={(e) => {
-                                  const target = e.currentTarget;
-                                  if (!target.src.includes("5af697b0")) {
-                                    target.src = FALLBACK_IMAGE;
-                                  }
-                                }}
-                              />
-                            </div>
-                          ))}
+                          {validImages.map((img, idx) => {
+                            const galleryKey = `${service.id}-${img.id ?? idx}`;
+                            const hasGalleryImg = Boolean(img.imageUrl) && !galleryErrors[galleryKey];
+                            const gallerySrc = img.imageUrl ? resolveApiImageUrl(img.imageUrl) : "";
+                            return (
+                              <div
+                                key={img.id || idx}
+                                className="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-white border border-[#E8B34A]/30 shadow-2xs group"
+                              >
+                                {hasGalleryImg ? (
+                                  <Image
+                                    src={gallerySrc}
+                                    alt={`${service.name} ${idx + 1}`}
+                                    fill
+                                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 200px"
+                                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                    onError={() =>
+                                      setGalleryErrors((prev) => ({ ...prev, [galleryKey]: true }))
+                                    }
+                                  />
+                                ) : (
+                                  <NoImagePlaceholder className="absolute inset-0" />
+                                )}
+                              </div>
+                            );
+                          })}
                         </div>
                       ) : (
                         <div className="py-5 px-4 rounded-xl bg-white border border-gray-200 text-center flex flex-col items-center justify-center gap-1.5 text-xs text-gray-500">

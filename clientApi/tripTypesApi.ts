@@ -18,22 +18,50 @@ export async function getTripTypes(
     params?.language ||
     (getActiveLanguage() as BackendLanguageCode) ||
     "EN";
-  const queryParams: Record<string, number> = {};
 
-  if (params?.PageNumber) queryParams.PageNumber = params.PageNumber;
-  if (params?.PageSize) queryParams.PageSize = params.PageSize;
+  const fetchPage = async (pageNumber?: number, pageSize?: number) => {
+    const queryParams: Record<string, number> = {};
+    if (pageNumber) queryParams.PageNumber = pageNumber;
+    if (pageSize) queryParams.PageSize = pageSize;
 
-  const response = await apiClient.get<ApiResponse<TripTypeItem[]>>(
-    "/api/TripTypes",
-    {
-      params: Object.keys(queryParams).length > 0 ? queryParams : undefined,
-      headers: {
-        "Accept-Language": language,
-      },
+    const response = await apiClient.get<ApiResponse<TripTypeItem[]>>(
+      "/api/TripTypes",
+      {
+        params: Object.keys(queryParams).length > 0 ? queryParams : undefined,
+        headers: {
+          "Accept-Language": language,
+        },
+      }
+    );
+
+    return response.data?.data || [];
+  };
+
+  if (params?.PageNumber) {
+    return fetchPage(params.PageNumber, params.PageSize);
+  }
+
+  const pageSize = params?.PageSize ?? 1000;
+  const allItems: TripTypeItem[] = [];
+  const seenIds = new Set<number>();
+
+  for (let page = 1; page <= 20; page++) {
+    const pageItems = await fetchPage(page, pageSize);
+    if (pageItems.length === 0) break;
+
+    let addedCount = 0;
+    for (const item of pageItems) {
+      if (!seenIds.has(item.id)) {
+        seenIds.add(item.id);
+        allItems.push(item);
+        addedCount++;
+      }
     }
-  );
 
-  return response.data?.data || [];
+    if (addedCount === 0 || pageItems.length < 10) break;
+  }
+
+  return allItems;
 }
 
 export async function getTripTypeById(

@@ -1,6 +1,7 @@
 "use client";
 
 import { Dictionary } from "@/features/i18n/i18nConfig";
+import { toDialDigits, useSiteSettings } from "@/features/settings/useSettings";
 
 interface TripPricingCardProps {
   adultPrice: number;
@@ -12,8 +13,6 @@ interface TripPricingCardProps {
   dict: Dictionary["tripDetails"];
 }
 
-const WHATSAPP_NUMBER = "201004829104";
-
 export default function TripPricingCard({
   adultPrice,
   childPrice,
@@ -23,13 +22,17 @@ export default function TripPricingCard({
   tripName = "Trip",
   dict,
 }: TripPricingCardProps) {
+  const settings = useSiteSettings();
+  const whatsappDigits = toDialDigits(settings.whatsapp_number);
   const isOnContact = Number(adultPrice) <= 0;
   const isPrivate = categoryName?.toLowerCase().includes("private");
 
   const whatsappMessage = encodeURIComponent(
     `Hello! I would like to inquire about the full price for "${tripName}" (${isPrivate ? "Private" : "Group"}). Could you please provide details?`
   );
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`;
+  const whatsappUrl = whatsappDigits
+    ? `https://wa.me/${whatsappDigits}?text=${whatsappMessage}`
+    : "";
 
   return (
     <div className="bg-white rounded-[24px] p-6 sm:p-8 border border-[#E8B34A]/30 shadow-xs space-y-5 font-[family-name:var(--font-lato)]">
@@ -59,14 +62,16 @@ export default function TripPricingCard({
           <p className="text-xs sm:text-sm text-[#013E51]/85 leading-relaxed">
             {dict.whatsappFullPriceNotice || "Please contact us on WhatsApp to know the full price."}
           </p>
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors"
-          >
-            <span>{dict.contactOnWhatsapp || "Contact on WhatsApp"}</span>
-          </a>
+          {whatsappUrl && (
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors"
+            >
+              <span>{dict.contactOnWhatsapp || "Contact on WhatsApp"}</span>
+            </a>
+          )}
         </div>
       ) : (
         /* 3-Column Pricing Grid */
