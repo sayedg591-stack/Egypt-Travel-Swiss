@@ -27,15 +27,15 @@ export default function DashboardTopTrips({
       : "Yearly";
 
   return (
-    <div className="bg-white rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.05)] border border-[#013E51]/10 flex flex-col justify-between h-full">
+    <div className="bg-white rounded-[24px] p-6 sm:p-7 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#013E51]/10 flex flex-col justify-between">
       <div>
         {/* Card Header */}
         <div className="flex items-center justify-between pb-4 border-b border-gray-100 mb-5">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#888888]">
+            <p className="font-[family-name:var(--font-lato)] text-[11px] font-bold uppercase tracking-wider text-[#888888]">
               Top Excursions
             </p>
-            <h2 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51] mt-0.5">
+            <h2 className="font-[family-name:var(--font-lato)] text-lg sm:text-xl font-bold text-[#013E51] mt-0.5">
               Booking Leaders
             </h2>
           </div>
@@ -94,7 +94,7 @@ export default function DashboardTopTrips({
         ) : (
           <div className="flex min-h-[220px] flex-col items-center justify-center rounded-xl border border-dashed border-gray-200 bg-[#FAF7F2]/30 p-6 text-center">
             <FiBarChart2 className="w-9 h-9 text-[#013E51]/40" strokeWidth={1.8} />
-            <p className="font-[family-name:var(--font-cormorant)] text-lg font-bold text-[#013E51] mt-3">
+            <p className="font-[family-name:var(--font-lato)] text-base font-bold text-[#013E51] mt-3">
               No Top Excursions Yet
             </p>
             <p className="font-[family-name:var(--font-lato)] text-xs text-[#888888] max-w-[320px] mt-1.5 leading-relaxed">

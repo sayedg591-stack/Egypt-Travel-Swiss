@@ -97,7 +97,7 @@ export default function AdminDashboardPage() {
         />
 
         {/* 2. Bottom Grid: Top Trips & Current Report Summary */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-7">
             <DashboardTopTrips
               topTrips={report?.topTrips}

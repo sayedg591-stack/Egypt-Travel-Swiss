@@ -10,14 +10,12 @@ import { HotelApiItem } from "@/models/hotel";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import HotelImageViewerModal from "./HotelImageViewerModal";
+import NoImagePlaceholder from "@/components/UserComp/Common/NoImagePlaceholder";
 
 interface HotelDetailHeroCardProps {
   hotel: HotelApiItem;
   backHref: string;
 }
-
-const FALLBACK_IMAGE =
-  "/Accommodation/11321959834a248722878fa22ef11979f7f876d0.jpg";
 
 export default function HotelDetailHeroCard({
   hotel,
@@ -27,10 +25,9 @@ export default function HotelDetailHeroCard({
   const shouldReduce = useReducedMotion();
   const t = dictionary.accommodation.detail;
 
-  const rawImages = (hotel.images || []).map((img) =>
-    resolveApiImageUrl(img.imageUrl)
-  );
-  const images = rawImages.length > 0 ? rawImages : [FALLBACK_IMAGE];
+  const images = (hotel.images || [])
+    .map((img) => resolveApiImageUrl(img.imageUrl))
+    .filter(Boolean);
 
   const [heroIndex, setHeroIndex] = useState(0);
   const [isViewerOpen, setIsViewerOpen] = useState(false);
@@ -136,14 +133,18 @@ export default function HotelDetailHeroCard({
                   transition={{ duration: 0.25 }}
                   className="relative w-full h-full"
                 >
-                  <Image
-                    src={activeImage}
-                    alt={`${hotel.name} featured image`}
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 66vw"
-                    className="object-cover object-center transition-transform duration-500 group-hover:scale-102"
-                  />
+                  {activeImage ? (
+                    <Image
+                      src={activeImage}
+                      alt={`${hotel.name} featured image`}
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 66vw"
+                      className="object-cover object-center transition-transform duration-500 group-hover:scale-102"
+                    />
+                  ) : (
+                    <NoImagePlaceholder className="absolute inset-0" />
+                  )}
                 </motion.div>
               </AnimatePresence>
 
@@ -181,28 +182,36 @@ export default function HotelDetailHeroCard({
             {/* Stacked Secondary Photos */}
             <div className="hidden lg:grid lg:col-span-4 grid-rows-2 gap-4">
               <div
-                onClick={() => openViewerAt((heroIndex + 1) % images.length)}
+                onClick={() => images.length > 0 && openViewerAt((heroIndex + 1) % images.length)}
                 className="relative rounded-2xl overflow-hidden bg-slate-100 cursor-pointer group shadow-xs"
               >
-                <Image
-                  src={secondaryImageTop}
-                  alt={`${hotel.name} preview top`}
-                  fill
-                  sizes="33vw"
-                  className="object-cover object-center transition-transform duration-500 group-hover:scale-102"
-                />
+                {secondaryImageTop ? (
+                  <Image
+                    src={secondaryImageTop}
+                    alt={`${hotel.name} preview top`}
+                    fill
+                    sizes="33vw"
+                    className="object-cover object-center transition-transform duration-500 group-hover:scale-102"
+                  />
+                ) : (
+                  <NoImagePlaceholder className="absolute inset-0" />
+                )}
               </div>
               <div
-                onClick={() => openViewerAt((heroIndex + 2) % images.length)}
+                onClick={() => images.length > 0 && openViewerAt((heroIndex + 2) % images.length)}
                 className="relative rounded-2xl overflow-hidden bg-slate-100 cursor-pointer group shadow-xs"
               >
-                <Image
-                  src={secondaryImageBottom}
-                  alt={`${hotel.name} preview bottom`}
-                  fill
-                  sizes="33vw"
-                  className="object-cover object-center transition-transform duration-500 group-hover:scale-102"
-                />
+                {secondaryImageBottom ? (
+                  <Image
+                    src={secondaryImageBottom}
+                    alt={`${hotel.name} preview bottom`}
+                    fill
+                    sizes="33vw"
+                    className="object-cover object-center transition-transform duration-500 group-hover:scale-102"
+                  />
+                ) : (
+                  <NoImagePlaceholder className="absolute inset-0" />
+                )}
               </div>
             </div>
           </div>

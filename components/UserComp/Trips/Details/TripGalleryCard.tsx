@@ -5,14 +5,13 @@ import Image from "next/image";
 import { FiChevronLeft, FiChevronRight, FiCamera, FiX } from "react-icons/fi";
 import { TripImageApiItem } from "@/models/trip";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
+import NoImagePlaceholder from "@/components/UserComp/Common/NoImagePlaceholder";
 
 interface TripGalleryCardProps {
   images: TripImageApiItem[];
   tripName: string;
   categoryLabel?: string;
 }
-
-const FALLBACK_IMAGE = "/Trips/heroTrips.png";
 
 export default function TripGalleryCard({
   images = [],
@@ -22,10 +21,10 @@ export default function TripGalleryCard({
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
-  const hasImages = images.length > 0;
-  const validImages = hasImages ? images : [{ id: 0, imageUrl: FALLBACK_IMAGE, isPrimary: true }];
+  const validImages = images.filter((img) => Boolean(resolveApiImageUrl(img.imageUrl)));
+  const hasImages = validImages.length > 0;
   const activeImage = validImages[selectedIndex] || validImages[0];
-  const activeSrc = resolveApiImageUrl(activeImage?.imageUrl) || FALLBACK_IMAGE;
+  const activeSrc = activeImage ? resolveApiImageUrl(activeImage.imageUrl) : "";
 
   const handlePrev = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -41,23 +40,21 @@ export default function TripGalleryCard({
     <div className="bg-white rounded-[24px] p-3 sm:p-4 border border-[#E8B34A]/30 shadow-xs space-y-3 font-[family-name:var(--font-lato)]">
       {/* Featured Main Image */}
       <div
-        onClick={() => setIsLightboxOpen(true)}
-        className="group relative w-full aspect-[16/10] sm:aspect-[16/9.5] rounded-[20px] overflow-hidden bg-slate-900 cursor-pointer select-none"
+        onClick={() => hasImages && setIsLightboxOpen(true)}
+        className={`group relative w-full aspect-[16/10] sm:aspect-[16/9.5] rounded-[20px] overflow-hidden bg-slate-100 select-none ${hasImages ? "cursor-pointer" : ""}`}
       >
-        <Image
-          src={activeSrc}
-          alt={tripName}
-          fill
-          priority
-          sizes="(max-width: 1024px) 100vw, 65vw"
-          className="object-cover object-center transition-transform duration-500 group-hover:scale-102"
-          onError={(e) => {
-            const target = e.currentTarget;
-            if (!target.src.includes("heroTrips")) {
-              target.src = FALLBACK_IMAGE;
-            }
-          }}
-        />
+        {activeSrc ? (
+          <Image
+            src={activeSrc}
+            alt={tripName}
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 65vw"
+            className="object-cover object-center transition-transform duration-500 group-hover:scale-102"
+          />
+        ) : (
+          <NoImagePlaceholder className="absolute inset-0" />
+        )}
 
         {/* Category / Featured Ribbon */}
         <div className="absolute top-4 left-4 z-10">
@@ -67,12 +64,12 @@ export default function TripGalleryCard({
         </div>
 
         {/* Counter Badge */}
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 px-3 py-1 rounded-full bg-black/60 backdrop-blur-xs text-white text-xs font-semibold flex items-center gap-1.5">
-          <FiCamera className="w-3.5 h-3.5 text-[#E8B34A]" />
-          <span>
-            {hasImages ? `${selectedIndex + 1} / ${validImages.length}` : "Default photo"}
-          </span>
-        </div>
+        {hasImages && (
+          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 px-3 py-1 rounded-full bg-black/60 backdrop-blur-xs text-white text-xs font-semibold flex items-center gap-1.5">
+            <FiCamera className="w-3.5 h-3.5 text-[#E8B34A]" />
+            <span>{`${selectedIndex + 1} / ${validImages.length}`}</span>
+          </div>
+        )}
 
         {/* Navigation Arrows */}
         {validImages.length > 1 && (
@@ -101,7 +98,7 @@ export default function TripGalleryCard({
       {validImages.length > 1 && (
         <div className="grid grid-cols-6 gap-2 sm:gap-2.5 overflow-x-auto pb-1">
           {validImages.map((img, idx) => {
-            const thumbUrl = resolveApiImageUrl(img.imageUrl) || FALLBACK_IMAGE;
+            const thumbUrl = resolveApiImageUrl(img.imageUrl);
             const isSelected = idx === selectedIndex;
             return (
               <button

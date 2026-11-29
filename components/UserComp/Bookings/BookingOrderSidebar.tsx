@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import NoImagePlaceholder from "@/components/UserComp/Common/NoImagePlaceholder";
 import { FiArrowLeft, FiCalendar, FiUsers, FiShield, FiTag } from "react-icons/fi";
 import { CartPricingSummary } from "@/models/cart";
 import { formatPriceAmount } from "@/shared/utils/cartPricing";
@@ -41,12 +42,16 @@ export default function BookingOrderSidebar({ summary }: BookingOrderSidebarProp
             className="flex items-center gap-3 p-2.5 rounded-xl bg-[#F8F9FA] border border-gray-100"
           >
             <div className="relative w-12 h-12 rounded-lg overflow-hidden shrink-0 bg-slate-200">
-              <Image
-                src={it.imageUrl || "/Trips/heroTrips.png"}
-                alt={it.name}
-                fill
-                className="object-cover"
-              />
+              {it.imageUrl ? (
+                <Image
+                  src={it.imageUrl}
+                  alt={it.name}
+                  fill
+                  className="object-cover"
+                />
+              ) : (
+                <NoImagePlaceholder className="absolute inset-0" />
+              )}
             </div>
             <div className="min-w-0 flex-1 text-xs">
               <h4 className="font-bold text-[#013E51] truncate">{it.name}</h4>

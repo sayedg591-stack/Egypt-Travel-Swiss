@@ -9,15 +9,13 @@ import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { SelectedRoomItem } from "./HotelRoomSelectionStep";
 import { GuestDetailsState } from "./HotelGuestDetailsStep";
+import NoImagePlaceholder from "@/components/UserComp/Common/NoImagePlaceholder";
 
 interface HotelReservationSummarySidebarProps {
   hotel: HotelApiItem;
   selectedRooms: SelectedRoomItem[];
   guestDetails: GuestDetailsState;
 }
-
-const FALLBACK_IMAGE =
-  "/Accommodation/11321959834a248722878fa22ef11979f7f876d0.jpg";
 
 function formatDisplayDate(dateStr: string, locale: string, fallbackText: string): string {
   if (!dateStr) return fallbackText;
@@ -46,7 +44,7 @@ export default function HotelReservationSummarySidebar({
   const primaryImg =
     hotel.images && hotel.images.length > 0
       ? resolveApiImageUrl(hotel.images[0].imageUrl)
-      : FALLBACK_IMAGE;
+      : "";
 
   const totalAdults = selectedRooms.reduce((acc, r) => acc + r.adults, 0);
   const totalChildren = selectedRooms.reduce((acc, r) => acc + r.children, 0);
@@ -77,13 +75,17 @@ export default function HotelReservationSummarySidebar({
       {/* Property Snippet Card */}
       <div className="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
         <div className="relative w-14 h-14 rounded-xl overflow-hidden shrink-0 bg-slate-200">
-          <Image
-            src={primaryImg}
-            alt={hotel.name}
-            fill
-            sizes="60px"
-            className="object-cover"
-          />
+          {primaryImg ? (
+            <Image
+              src={primaryImg}
+              alt={hotel.name}
+              fill
+              sizes="60px"
+              className="object-cover"
+            />
+          ) : (
+            <NoImagePlaceholder className="absolute inset-0" />
+          )}
         </div>
         <div className="min-w-0">
           <h4 className="font-[family-name:var(--font-cormorant)] text-base font-bold text-[#013E51] truncate">

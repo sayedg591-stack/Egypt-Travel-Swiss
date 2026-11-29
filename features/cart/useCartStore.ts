@@ -94,7 +94,7 @@ export const useCartStore = create<CartStoreState>()(
           trip.images?.find((img) => img.isPrimary)?.imageUrl ||
           trip.images?.[0]?.imageUrl ||
           trip.destinationInfo?.imageUrl ||
-          "/Trips/heroTrips.png";
+          "";
 
         const rawCat = trip.categoryName?.trim().toLowerCase() || "";
         const categoryLabel: "Group" | "Private" = rawCat.includes("private")
@@ -146,7 +146,7 @@ export const useCartStore = create<CartStoreState>()(
           trip.images?.find((img) => img.isPrimary)?.imageUrl ||
           trip.images?.[0]?.imageUrl ||
           trip.destinationInfo?.imageUrl ||
-          "/Trips/heroTrips.png";
+          "";
 
         const rawCat = trip.categoryName?.trim().toLowerCase() || "";
         const categoryLabel: "Group" | "Private" = rawCat.includes("private")

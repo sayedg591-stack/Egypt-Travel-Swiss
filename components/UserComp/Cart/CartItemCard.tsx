@@ -8,6 +8,7 @@ import { FiTrash2, FiCalendar, FiPlus, FiMinus, FiTruck, FiCheck, FiAlertCircle 
 import { CartTripItem } from "@/models/cart";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { buildTripDetailsPath } from "@/shared/utils/slugify";
+import NoImagePlaceholder from "@/components/UserComp/Common/NoImagePlaceholder";
 import { calculateTripItemSubtotal } from "@/shared/utils/cartPricing";
 import { useMatchPrivateVehicleTransfersQuery } from "@/features/privateVehicles/usePrivateVehicleTransfers";
 import { useCartStore } from "@/features/cart/useCartStore";
@@ -36,7 +37,7 @@ export default function CartItemCard({
   const { locale, dictionary } = useLocale();
   const t = dictionary.cartPage;
   const updateTransferPricing = useCartStore((s) => s.updateTransferPricing);
-  const [imgSrc, setImgSrc] = useState(item.imageUrl || "/Trips/heroTrips.png");
+  const [imgSrc, setImgSrc] = useState(item.imageUrl || "");
 
   const isOnContact = (item.adultPrice || 0) <= 0;
   const isPrivate = item.categoryLabel === "Private";
@@ -76,14 +77,18 @@ export default function CartItemCard({
           {item.tripTypeName}
         </span>
 
-        <Image
-          src={imgSrc}
-          alt={item.name}
-          fill
-          sizes="(max-width: 768px) 100vw, 240px"
-          className="object-cover"
-          onError={() => setImgSrc("/Trips/heroTrips.png")}
-        />
+        {imgSrc ? (
+          <Image
+            src={imgSrc}
+            alt={item.name}
+            fill
+            sizes="(max-width: 768px) 100vw, 240px"
+            className="object-cover"
+            onError={() => setImgSrc("")}
+          />
+        ) : (
+          <NoImagePlaceholder className="absolute inset-0" />
+        )}
       </div>
 
       {/* Main Details */}

@@ -10,6 +10,7 @@ import { ServiceApiItem } from "@/models/service";
 import { Dictionary } from "@/features/i18n/i18nConfig";
 import { useCartStore } from "@/features/cart/useCartStore";
 import { toDialDigits, useSiteSettings } from "@/features/settings/useSettings";
+import NoImagePlaceholder from "@/components/UserComp/Common/NoImagePlaceholder";
 import { useMatchPrivateVehicleTransfersQuery } from "@/features/privateVehicles/usePrivateVehicleTransfers";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import TripDatePicker from "@/components/UserComp/Common/TripDatePicker";
@@ -86,8 +87,8 @@ export const TripBookingSidebar: React.FC<TripBookingSidebarProps> = ({
   const primaryImage =
     trip.images?.find((img) => img.isPrimary)?.imageUrl ||
     trip.images?.[0]?.imageUrl ||
-    "/Trips/heroTrips.png";
-  const imageSrc = resolveApiImageUrl(primaryImage) || "/Trips/heroTrips.png";
+    "";
+  const imageSrc = primaryImage ? resolveApiImageUrl(primaryImage) : "";
 
   const settings = useSiteSettings();
   const whatsappDigits = toDialDigits(settings.whatsapp_number);
@@ -153,7 +154,11 @@ export const TripBookingSidebar: React.FC<TripBookingSidebarProps> = ({
       {/* Header */}
       <div className="flex items-center gap-3.5 pb-4 border-b border-gray-100">
         <div className="relative w-16 h-16 rounded-2xl overflow-hidden shrink-0 border border-[#E8B34A]/30">
-          <Image src={imageSrc} alt={trip.name || "Trip"} fill className="object-cover" />
+          {imageSrc ? (
+            <Image src={imageSrc} alt={trip.name || "Trip"} fill className="object-cover" />
+          ) : (
+            <NoImagePlaceholder className="absolute inset-0" />
+          )}
         </div>
         <div className="min-w-0 flex-1">
           <h2 className="font-[family-name:var(--font-cormorant)] text-xl font-bold text-[#013E51] truncate">

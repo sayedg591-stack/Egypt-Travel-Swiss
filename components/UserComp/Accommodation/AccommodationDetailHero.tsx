@@ -8,25 +8,20 @@ import { FiArrowLeft, FiMaximize2 } from "react-icons/fi";
 import { HotelApiItem } from "@/models/hotel";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import HotelImageViewerModal from "./HotelImageViewerModal";
+import NoImagePlaceholder from "@/components/UserComp/Common/NoImagePlaceholder";
 
 interface AccommodationDetailHeroProps {
   hotel: HotelApiItem;
   backHref: string;
 }
 
-const FALLBACK_IMAGE =
-  "/Accommodation/11321959834a248722878fa22ef11979f7f876d0.jpg";
-
 export default function AccommodationDetailHero({
   hotel,
   backHref,
 }: AccommodationDetailHeroProps) {
-  const allImages = (hotel.images || []).map((img) =>
-    resolveApiImageUrl(img.imageUrl)
-  );
-  if (allImages.length === 0) {
-    allImages.push(FALLBACK_IMAGE);
-  }
+  const allImages = (hotel.images || [])
+    .map((img) => resolveApiImageUrl(img.imageUrl))
+    .filter(Boolean);
 
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [isViewerOpen, setIsViewerOpen] = useState(false);
@@ -85,23 +80,29 @@ export default function AccommodationDetailHero({
       <div className="space-y-3">
         {/* Main Display Image with Click-to-view */}
         <div
-          onClick={() => handleOpenViewer(activeImageIndex)}
-          className="group relative w-full h-[280px] sm:h-[420px] lg:h-[500px] rounded-3xl overflow-hidden shadow-sm bg-slate-100 cursor-pointer"
+          onClick={() => allImages.length > 0 && handleOpenViewer(activeImageIndex)}
+          className={`group relative w-full h-[280px] sm:h-[420px] lg:h-[500px] rounded-3xl overflow-hidden shadow-sm bg-slate-100 ${allImages.length > 0 ? "cursor-pointer" : ""}`}
         >
-          <Image
-            src={activeImage}
-            alt={hotel.name}
-            fill
-            priority
-            sizes="(max-width: 1200px) 100vw, 1200px"
-            className="object-cover object-center transition-transform duration-500 group-hover:scale-102"
-          />
+          {activeImage ? (
+            <>
+              <Image
+                src={activeImage}
+                alt={hotel.name}
+                fill
+                priority
+                sizes="(max-width: 1200px) 100vw, 1200px"
+                className="object-cover object-center transition-transform duration-500 group-hover:scale-102"
+              />
 
-          {/* Hover View Photos Badge */}
-          <div className="absolute bottom-4 right-4 z-10 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md text-white text-xs sm:text-sm font-semibold transition-all">
-            <FiMaximize2 className="w-4 h-4 text-[#E8B34A]" />
-            <span>View All Photos ({allImages.length})</span>
-          </div>
+              {/* Hover View Photos Badge */}
+              <div className="absolute bottom-4 right-4 z-10 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md text-white text-xs sm:text-sm font-semibold transition-all">
+                <FiMaximize2 className="w-4 h-4 text-[#E8B34A]" />
+                <span>View All Photos ({allImages.length})</span>
+              </div>
+            </>
+          ) : (
+            <NoImagePlaceholder className="absolute inset-0" />
+          )}
         </div>
 
         {/* Thumbnails Row (if more than 1 image) */}

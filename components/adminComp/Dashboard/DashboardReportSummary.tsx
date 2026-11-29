@@ -92,15 +92,15 @@ export default function DashboardReportSummary({
   ];
 
   return (
-    <div className="bg-white rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.05)] border border-[#013E51]/10 flex flex-col justify-between h-full">
+    <div className="bg-white rounded-[24px] p-6 sm:p-7 shadow-[0px_4px_24px_0px_rgba(0,0,0,0.04)] border border-[#013E51]/10 flex flex-col justify-between">
       <div className="space-y-6">
         {/* Card Header */}
         <div className="flex items-center justify-between pb-4 border-b border-gray-100">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#888888]">
+            <p className="font-[family-name:var(--font-lato)] text-[11px] font-bold uppercase tracking-wider text-[#888888]">
               Executive Overview
             </p>
-            <h2 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-[#013E51] mt-0.5">
+            <h2 className="font-[family-name:var(--font-lato)] text-lg sm:text-xl font-bold text-[#013E51] mt-0.5">
               {periodLabel}
             </h2>
           </div>
@@ -114,10 +114,13 @@ export default function DashboardReportSummary({
           {rows.map((row) => (
             <div
               key={row.label}
-              className="flex items-center justify-between bg-[#FAF7F2]/60 px-4 py-2.5 rounded-xl text-xs sm:text-sm border border-[#013E51]/5"
+              className="flex items-center justify-between gap-4 bg-[#FAF7F2]/60 px-4 py-2.5 rounded-xl text-xs sm:text-sm border border-[#013E51]/5"
             >
-              <span className="font-semibold text-[#888888]">{row.label}</span>
-              <span className="font-bold text-[#013E51] truncate max-w-[180px] text-right">
+              <span className="font-semibold text-[#888888] shrink-0">{row.label}</span>
+              <span
+                title={String(row.value)}
+                className="font-bold text-[#013E51] truncate max-w-[220px] sm:max-w-[260px] text-right tabular-nums"
+              >
                 {isLoading ? "..." : row.value}
               </span>
             </div>

@@ -9,6 +9,7 @@ import { BlogApiItem } from "@/models/blog";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import { buildBlogDetailsPath } from "@/shared/utils/slugify";
+import NoImagePlaceholder from "@/components/UserComp/Common/NoImagePlaceholder";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -17,8 +18,6 @@ interface BlogCardProps {
   index?: number;
   onRead?: (post: BlogApiItem) => void;
 }
-
-const DEFAULT_IMAGE = "/home/blog/dive-sites.jpg";
 
 function getBlogTag(post: BlogApiItem, tags: Record<string, string>): string {
   const text = `${post.title || ""} ${post.content || ""}`.toLowerCase();
@@ -67,7 +66,7 @@ export default function BlogCard({ post, index = 0, onRead }: BlogCardProps) {
 
   const imageSrc = post.imageUrl
     ? resolveApiImageUrl(post.imageUrl)
-    : DEFAULT_IMAGE;
+    : "";
 
   const detailsPath = buildBlogDetailsPath(locale, post.id, post.title);
   const tag = getBlogTag(post, dict.blog.card.tags);
@@ -109,13 +108,17 @@ export default function BlogCard({ post, index = 0, onRead }: BlogCardProps) {
       <div>
         {/* Cover Image */}
         <div className="relative w-full h-[220px] sm:h-[240px] lg:h-[250px] overflow-hidden bg-slate-100">
-          <Image
-            src={imageSrc}
-            alt={post.title}
-            fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
-          />
+          {imageSrc ? (
+            <Image
+              src={imageSrc}
+              alt={post.title}
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+            />
+          ) : (
+            <NoImagePlaceholder className="absolute inset-0" />
+          )}
         </div>
 
         {/* Content Body */}

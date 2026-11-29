@@ -23,7 +23,9 @@ export default function DashboardMetricsGrid({
   const totalRevenue = report?.totalRevenue ?? 0;
   const avgBookingValue = totalBookings > 0 ? totalRevenue / totalBookings : 0;
   const topTripsCount = report?.topTrips?.length ?? 0;
-  const firstTopTripTitle = report?.topTrips?.[0]?.tripTitle || "None";
+  const firstTopTrip = report?.topTrips?.[0];
+  const firstTopTripTitle = firstTopTrip?.tripTitle || "None";
+  const firstTopTripBookings = firstTopTrip?.bookingCount ?? 0;
 
   const metrics = [
     {
@@ -55,12 +57,12 @@ export default function DashboardMetricsGrid({
       value: topTripsCount > 0 ? firstTopTripTitle : "No data",
       subtext:
         topTripsCount > 0
-          ? `${report?.topTrips?.[0]?.bookingCount ?? 0} bookings recorded`
+          ? `${firstTopTripBookings} ${firstTopTripBookings === 1 ? "booking" : "bookings"} recorded`
           : "Ranked by booking volume",
       icon: FiAward,
       iconColor: "text-indigo-700",
       iconBg: "bg-indigo-50",
-      isTruncated: true,
+      isTextValue: true,
     },
   ];
 
@@ -76,18 +78,20 @@ export default function DashboardMetricsGrid({
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#888888]">
+                <p className="font-[family-name:var(--font-lato)] text-[11px] font-bold uppercase tracking-wider text-[#888888]">
                   {metric.label}
                 </p>
                 <p
                   title={metric.value}
-                  className={`font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-[#013E51] mt-2.5 ${
-                    metric.isTruncated ? "truncate" : ""
+                  className={`font-[family-name:var(--font-lato)] font-bold text-[#013E51] mt-2 ${
+                    metric.isTextValue
+                      ? "text-base sm:text-lg leading-snug line-clamp-2"
+                      : "text-2xl sm:text-[28px] leading-tight tracking-tight tabular-nums"
                   }`}
                 >
                   {isLoading ? "..." : metric.value}
                 </p>
-                <p className="text-[11px] text-[#888888] mt-1 truncate">
+                <p className="font-[family-name:var(--font-lato)] text-[11px] text-[#888888] mt-1.5 truncate">
                   {metric.subtext}
                 </p>
               </div>

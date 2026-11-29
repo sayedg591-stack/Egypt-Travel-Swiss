@@ -9,15 +9,13 @@ import { useLocale } from "@/shared/providers/LocaleProvider";
 import { useCreateHotelBookingMutation } from "@/features/hotels/useHotelBookings";
 import { HotelApiItem } from "@/models/hotel";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
+import NoImagePlaceholder from "@/components/UserComp/Common/NoImagePlaceholder";
 
 interface HotelInquiryModalProps {
   hotel: HotelApiItem | null;
   isOpen: boolean;
   onClose: () => void;
 }
-
-const FALLBACK_IMAGE =
-  "/Accommodation/11321959834a248722878fa22ef11979f7f876d0.jpg";
 
 export default function HotelInquiryModal({
   hotel,
@@ -52,7 +50,7 @@ export default function HotelInquiryModal({
   const primaryImg =
     hotel.images?.find((img) => img.isPrimary)?.imageUrl ||
     hotel.images?.[0]?.imageUrl;
-  const imageSrc = primaryImg ? resolveApiImageUrl(primaryImg) : FALLBACK_IMAGE;
+  const imageSrc = primaryImg ? resolveApiImageUrl(primaryImg) : "";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -117,12 +115,16 @@ export default function HotelInquiryModal({
       >
         {/* Header Preview */}
         <div className="relative w-full h-36 bg-slate-100 overflow-hidden">
-          <Image
-            src={imageSrc}
-            alt={hotel.name}
-            fill
-            className="object-cover"
-          />
+          {imageSrc ? (
+            <Image
+              src={imageSrc}
+              alt={hotel.name}
+              fill
+              className="object-cover"
+            />
+          ) : (
+            <NoImagePlaceholder className="absolute inset-0" />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-[#013E51] via-[#013E51]/60 to-transparent" />
           <button
             type="button"

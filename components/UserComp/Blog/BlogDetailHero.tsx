@@ -5,6 +5,7 @@ import Link from "next/link";
 import { FiArrowLeft } from "react-icons/fi";
 import { BlogApiItem } from "@/models/blog";
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
+import NoImagePlaceholder from "@/components/UserComp/Common/NoImagePlaceholder";
 
 interface BlogDetailHeroProps {
   blog: BlogApiItem;
@@ -13,8 +14,6 @@ interface BlogDetailHeroProps {
   backHref: string;
   backLabel?: string;
 }
-
-const FALLBACK_IMAGE = "/home/blog/dive-sites.jpg";
 
 export default function BlogDetailHero({
   blog,
@@ -25,7 +24,7 @@ export default function BlogDetailHero({
 }: BlogDetailHeroProps) {
   const imageSrc = blog.imageUrl
     ? resolveApiImageUrl(blog.imageUrl)
-    : FALLBACK_IMAGE;
+    : "";
 
   return (
     <header className="max-w-[860px] mx-auto px-4 sm:px-6 pt-6 sm:pt-10">
@@ -54,14 +53,18 @@ export default function BlogDetailHero({
 
       {/* Contained Featured Cover Image */}
       <div className="relative w-full h-[240px] sm:h-[360px] md:h-[440px] rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm bg-slate-100">
-        <Image
-          src={imageSrc}
-          alt={blog.title}
-          fill
-          priority
-          sizes="(max-width: 860px) 100vw, 860px"
-          className="object-cover object-center"
-        />
+        {imageSrc ? (
+          <Image
+            src={imageSrc}
+            alt={blog.title}
+            fill
+            priority
+            sizes="(max-width: 860px) 100vw, 860px"
+            className="object-cover object-center"
+          />
+        ) : (
+          <NoImagePlaceholder className="absolute inset-0" />
+        )}
       </div>
     </header>
   );
