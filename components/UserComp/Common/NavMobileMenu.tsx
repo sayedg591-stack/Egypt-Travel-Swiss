@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "framer-motion";
 import { FiX, FiChevronRight } from "react-icons/fi";
@@ -124,20 +125,14 @@ export default function NavMobileMenu({
           >
             {/* Drawer Header with Brand & Close Button */}
             <div className="flex items-center justify-between px-6 py-5 border-b border-gray-100 shrink-0 bg-white">
-              <Link href={`/${locale}`} onClick={onClose} className="flex items-center gap-2.5">
-                <div className="shrink-0 flex items-center justify-center">
-                  <svg width="28" height="24" viewBox="0 0 36 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <polygon points="18,0 36,32 0,32" fill="#E8B34A" />
-                  </svg>
-                </div>
-                <div className="flex flex-col leading-tight">
-                  <span className="font-[family-name:var(--font-cormorant)] text-lg font-bold tracking-[0.14em] text-[#013E51] uppercase">
-                    Egypt Travel
-                  </span>
-                  <span className="font-[family-name:var(--font-lato)] text-[9px] font-semibold tracking-[0.32em] text-[#E8B34A] uppercase -mt-0.5">
-                    Swiss
-                  </span>
-                </div>
+              <Link href={`/${locale}`} onClick={onClose} className="flex items-center" aria-label="Egypt Travel Swiss Home">
+                <Image
+                  src="/logo-dark.png"
+                  alt="Egypt Travel Swiss"
+                  width={60}
+                  height={55}
+                  className="h-12 w-auto object-contain"
+                />
               </Link>
 
               <button

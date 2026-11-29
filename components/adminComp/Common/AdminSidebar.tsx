@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { FiLogOut, FiX, FiUser, FiKey } from "react-icons/fi";
@@ -123,20 +124,18 @@ export default function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
         <div className="p-5 border-b border-[#013E51]/10 bg-white shrink-0">
           <div className="flex items-center justify-between">
             <Link href="/admin/dashboard" className="flex items-center gap-3 group">
-              <svg
-                width="28"
-                height="24"
-                viewBox="0 0 36 32"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <polygon points="18,0 36,32 0,32" fill="#E8B34A" />
-              </svg>
+              <Image
+                src="/logo-dark.png"
+                alt="Egypt Travel Swiss"
+                width={52}
+                height={48}
+                className="h-11 w-auto object-contain shrink-0"
+              />
               <div className="flex flex-col leading-tight">
-                <span className="font-[family-name:var(--font-cormorant)] text-xl font-bold tracking-[0.12em] text-[#013E51] uppercase">
+                <span className="font-[family-name:var(--font-lato)] text-sm font-bold tracking-[0.08em] text-[#013E51] uppercase">
                   Egypt Travel Swiss
                 </span>
-                <span className="font-[family-name:var(--font-lato)] text-[9px] font-semibold tracking-[0.28em] text-[#E8B34A] uppercase -mt-0.5">
+                <span className="font-[family-name:var(--font-lato)] text-[9px] font-semibold tracking-[0.26em] text-[#E8B34A] uppercase mt-0.5">
                   Admin Portal
                 </span>
               </div>

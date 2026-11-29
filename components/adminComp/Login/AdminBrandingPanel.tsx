@@ -21,26 +21,16 @@ export default function AdminBrandingPanel() {
       <div className="relative z-10 flex justify-center lg:justify-start">
         <Link
           href="/"
-          className="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white shadow-2xl flex flex-col items-center justify-center border-4 border-white/25 hover:scale-105 transition-transform duration-300 gap-1"
+          className="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white shadow-2xl flex items-center justify-center border-4 border-white/25 hover:scale-105 transition-transform duration-300 p-3"
+          aria-label="Egypt Travel Swiss Home"
         >
-          <svg
-            width="32"
-            height="28"
-            viewBox="0 0 36 32"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="shrink-0 mb-1"
-          >
-            <polygon points="18,0 36,32 0,32" fill="#E8B34A" />
-          </svg>
-
-          <span className="font-[family-name:var(--font-cormorant)] text-xs sm:text-sm font-bold tracking-[0.1em] text-[#013E51] uppercase leading-none text-center">
-            Egypt Travel
-          </span>
-
-          <span className="font-[family-name:var(--font-lato)] text-[8px] sm:text-[9px] font-semibold tracking-[0.25em] text-[#E8B34A] uppercase leading-none text-center mt-0.5">
-            Swiss
-          </span>
+          <Image
+            src="/logo-dark.png"
+            alt="Egypt Travel Swiss"
+            width={96}
+            height={88}
+            className="w-20 sm:w-24 h-auto object-contain"
+          />
         </Link>
       </div>
 

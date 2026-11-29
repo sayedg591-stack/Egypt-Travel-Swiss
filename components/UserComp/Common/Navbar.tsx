@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, useReducedMotion, type Variants } from "framer-motion";
@@ -90,27 +91,15 @@ export default function Navbar() {
           initial="hidden"
           animate="visible"
         >
-          <Link href={`/${locale}`} className="flex items-center gap-2.5 sm:gap-3.5 group">
-            <div className="shrink-0 flex items-center justify-center">
-              <svg
-                width="32"
-                height="28"
-                viewBox="0 0 36 32"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="sm:w-9 sm:h-8 drop-shadow-xs"
-              >
-                <polygon points="18,0 36,32 0,32" fill="#E8B34A" />
-              </svg>
-            </div>
-            <div className="flex flex-col leading-tight">
-              <span className="font-[family-name:var(--font-cormorant)] text-xl sm:text-2xl font-bold tracking-[0.14em] text-[#013E51] uppercase transition-colors group-hover:text-[#024f67]">
-                Egypt Travel
-              </span>
-              <span className="font-[family-name:var(--font-lato)] text-[9px] sm:text-[10px] font-semibold tracking-[0.32em] text-[#E8B34A] uppercase -mt-0.5">
-                Swiss
-              </span>
-            </div>
+          <Link href={`/${locale}`} className="flex items-center group" aria-label="Egypt Travel Swiss Home">
+            <Image
+              src="/logo-dark.png"
+              alt="Egypt Travel Swiss"
+              width={74}
+              height={68}
+              priority
+              className="h-14 sm:h-[68px] w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+            />
           </Link>
         </motion.div>
 

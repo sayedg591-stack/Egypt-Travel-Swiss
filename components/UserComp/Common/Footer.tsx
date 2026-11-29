@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { FaFacebookF, FaInstagram, FaTelegramPlane, FaTiktok } from "react-icons/fa";
@@ -86,9 +87,15 @@ export default function Footer() {
             viewport={{ once: true, margin: "-40px" }}
             className="col-span-2 lg:col-span-4 space-y-4"
           >
-            <h2 className="font-[family-name:var(--font-cormorant)] text-2xl lg:text-[26px] font-bold tracking-[0.08em] text-white uppercase">
-              Egypt Travel Swiss
-            </h2>
+            <Link href={`/${locale}`} className="inline-block" aria-label="Egypt Travel Swiss Home">
+              <Image
+                src="/logo.png"
+                alt="Egypt Travel Swiss"
+                width={120}
+                height={110}
+                className="w-24 sm:w-28 h-auto object-contain"
+              />
+            </Link>
             <p className="font-[family-name:var(--font-lato)] text-sm text-white/80 leading-relaxed max-w-sm">
               {dict.footer.tagline}
             </p>
