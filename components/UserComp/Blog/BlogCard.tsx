@@ -104,7 +104,7 @@ export default function BlogCard({ post, index = 0, onRead }: BlogCardProps) {
               transition: { duration: 0.3, ease: EASE },
             }
       }
-      className="group bg-white rounded-[24px] sm:rounded-[28px] overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col justify-between cursor-pointer"
+      className="group w-full h-full bg-white rounded-[24px] sm:rounded-[28px] overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col justify-between cursor-pointer"
     >
       <div>
         {/* Cover Image */}

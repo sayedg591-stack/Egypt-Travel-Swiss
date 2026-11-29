@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
-import { FaFacebookF, FaInstagram, FaTiktok } from "react-icons/fa";
+import { FaFacebookF, FaInstagram, FaTelegramPlane, FaTiktok } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { useLocale } from "@/shared/providers/LocaleProvider";
 import { useSiteSettings } from "@/features/settings/useSettings";
@@ -70,6 +70,7 @@ export default function Footer() {
     { label: "Instagram", href: settings.instagram_url, icon: FaInstagram },
     { label: "X", href: settings.x_url, icon: FaXTwitter },
     { label: "TikTok", href: settings.tiktok_url, icon: FaTiktok },
+    { label: "Telegram", href: settings.telegram_url, icon: FaTelegramPlane },
   ].filter((s) => Boolean(s.href));
 
   return (

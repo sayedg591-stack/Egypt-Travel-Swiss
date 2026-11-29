@@ -13,7 +13,7 @@ export async function fetchSiteSettings(): Promise<SiteSettings> {
     const url = `${API_BASE_URL}/api/Setting/GetAll?PageNumber=1&PageSize=100`;
 
     const res = await fetch(url, {
-      cache: "force-cache",
+      next: { revalidate: 60 },
     });
 
     if (!res.ok) return {};

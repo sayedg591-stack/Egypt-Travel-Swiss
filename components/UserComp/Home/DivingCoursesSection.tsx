@@ -105,29 +105,21 @@ export default function DivingCoursesSection() {
             fill
             priority
             sizes="(max-width: 1560px) 100vw, 1560px"
-            className="object-cover object-[center_30%] scale-x-[-1] brightness-[1.35] saturate-110"
+            className="object-cover object-[82%_32%] lg:object-[center_30%] scale-x-[-1] brightness-[1.35] saturate-110"
           />
 
-          {/* Deep Ocean Gradient Overlay */}
+          {/* Deep Ocean Gradient Overlay (left-to-right across all breakpoints) */}
           <div
             aria-hidden="true"
-            className="hidden lg:block absolute inset-0"
+            className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(90deg, rgba(1, 62, 81, 0.68) 25%, rgba(1, 62, 81, 0.38) 52%, rgba(1, 62, 81, 0) 85%)",
-            }}
-          />
-          <div
-            aria-hidden="true"
-            className="lg:hidden absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(1, 62, 81, 0.72) 0%, rgba(1, 62, 81, 0.55) 50%, rgba(1, 62, 81, 0.72) 100%)",
+                "linear-gradient(90deg, rgba(1, 62, 81, 0.72) 25%, rgba(1, 62, 81, 0.4) 55%, rgba(1, 62, 81, 0) 90%)",
             }}
           />
 
           {/* Content Grid */}
-          <div className="relative z-10 w-full p-6 sm:p-10 lg:p-14 xl:p-16 flex flex-col lg:flex-row lg:items-center justify-between gap-8 lg:gap-10">
+          <div className="relative z-10 w-full p-6 sm:p-10 lg:p-14 xl:p-16 flex flex-col lg:flex-row lg:items-center justify-between gap-14 lg:gap-10">
             {/* Left Content Column */}
             <motion.div
               initial={shouldReduce ? undefined : { opacity: 0, x: -24 }}

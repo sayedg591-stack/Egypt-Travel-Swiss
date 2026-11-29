@@ -42,11 +42,11 @@ export default function BlogSection() {
 
         {/* Loading Skeletons */}
         {isLoading && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 lg:gap-8">
+          <div className="flex flex-wrap justify-center items-stretch gap-7 lg:gap-8">
             {[1, 2, 3].map((idx) => (
               <div
                 key={idx}
-                className="bg-white/10 rounded-[24px] sm:rounded-[28px] overflow-hidden h-[380px] animate-pulse"
+                className="w-full md:w-[calc(50%-0.875rem)] lg:w-[calc(33.333%-1.34rem)] bg-white/10 rounded-[24px] sm:rounded-[28px] overflow-hidden h-[380px] animate-pulse"
               />
             ))}
           </div>
@@ -63,9 +63,14 @@ export default function BlogSection() {
 
         {/* Backend Blogs Grid */}
         {!isLoading && blogs.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 lg:gap-8">
+          <div className="flex flex-wrap justify-center items-stretch gap-7 lg:gap-8">
             {blogs.slice(0, 3).map((post) => (
-              <BlogCard key={post.id} post={post} />
+              <div
+                key={post.id}
+                className="w-full md:w-[calc(50%-0.875rem)] lg:w-[calc(33.333%-1.34rem)] flex"
+              >
+                <BlogCard post={post} />
+              </div>
             ))}
           </div>
         )}

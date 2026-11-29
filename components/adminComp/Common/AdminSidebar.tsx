@@ -93,21 +93,16 @@ export default function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
 
   const rawGroups = getAdminNavGroups(pathname);
   const navGroups = rawGroups
-    .map((group) => {
-      if (group.title === "System" && !isSuperAdmin) {
-        return null;
-      }
-      return {
-        ...group,
-        items: group.items.filter((item) => {
-          if (item.href === "/admin/admins" && !isSuperAdmin) {
-            return false;
-          }
-          return true;
-        }),
-      };
-    })
-    .filter((g): g is NonNullable<typeof g> => Boolean(g && g.items.length > 0));
+    .map((group) => ({
+      ...group,
+      items: group.items.filter((item) => {
+        if (item.href === "/admin/admins" && !isSuperAdmin) {
+          return false;
+        }
+        return true;
+      }),
+    }))
+    .filter((g) => g.items.length > 0);
 
   useModalDismiss({ isOpen, onClose });
 
