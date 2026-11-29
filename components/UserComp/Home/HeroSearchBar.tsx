@@ -77,7 +77,7 @@ export default function HeroSearchBar() {
   return (
     <div className="w-full max-w-[1320px] mx-auto">
       {/* Category Tabs */}
-      <div className="flex w-fit max-w-full items-center gap-2 sm:gap-3 overflow-x-auto bg-white rounded-[20px] sm:rounded-t-[24px] sm:rounded-b-none px-4 sm:px-5 pt-3 pb-3">
+      <div className="grid grid-cols-2 sm:flex sm:w-fit max-w-full items-center gap-1.5 sm:gap-3 bg-white rounded-t-[22px] sm:rounded-t-[24px] sm:rounded-b-none p-2.5 sm:px-5 sm:py-3 border-b border-[#013E51]/8 sm:border-b-0">
         {TAB_IDS.map((id) => {
           const isActive = activeTab === id;
           return (
@@ -86,7 +86,7 @@ export default function HeroSearchBar() {
               type="button"
               whileTap={shouldReduce ? undefined : { scale: 0.96 }}
               onClick={() => setActiveTab(id)}
-              className={`shrink-0 px-4 sm:px-6 h-[44px] sm:h-[48px] rounded-full text-sm sm:text-[15px] font-semibold transition-all whitespace-nowrap cursor-pointer ${
+              className={`shrink-0 px-3 sm:px-6 h-[40px] sm:h-[48px] rounded-full text-xs sm:text-[15px] font-semibold transition-all whitespace-nowrap cursor-pointer ${
                 isActive
                   ? "bg-[#013E51] text-white shadow-xs"
                   : "text-[#013E51] hover:text-[#E8B34A]"
@@ -99,10 +99,10 @@ export default function HeroSearchBar() {
       </div>
 
       {/* Main Search Filter Form Card */}
-      <div className="bg-white rounded-[24px] sm:rounded-b-[24px] sm:rounded-tr-[24px] sm:rounded-tl-none p-5 sm:px-6 sm:py-[22px] shadow-[0px_16px_40px_0px_rgba(0,0,0,0.14)]">
+      <div className="bg-white rounded-b-[22px] sm:rounded-b-[24px] sm:rounded-tr-[24px] sm:rounded-tl-none p-3.5 sm:px-6 sm:py-[22px] shadow-[0px_16px_40px_0px_rgba(0,0,0,0.14)]">
         <form
           onSubmit={handleSearch}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 xl:grid-cols-[repeat(4,252px)_1fr] gap-3 sm:gap-4 items-center"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 xl:grid-cols-[repeat(4,252px)_1fr] gap-2.5 sm:gap-4 items-center"
         >
           {activeTab === "activities" && (
             <HeroActivitiesFields

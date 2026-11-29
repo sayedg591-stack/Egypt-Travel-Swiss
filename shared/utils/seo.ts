@@ -9,6 +9,10 @@ import {
 import { resolveApiImageUrl } from "@/shared/utils/imageUrl";
 import { localeToBackendLanguage } from "@/shared/utils/localeToBackendLanguage";
 import { ROUTE_SEO_COPY, SeoRouteKey } from "@/shared/utils/seoCopy";
+import {
+  parseNumericIdFromSlug,
+  parseUuidFromSlug,
+} from "@/shared/utils/slugify";
 
 const RAW_SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://egypttravelswiss.com";
@@ -159,89 +163,117 @@ export interface DetailSeoData {
   image?: string | null;
 }
 
+function cleanSeoDescription(raw?: string | null, fallback = ""): string {
+  if (!raw) return fallback;
+  const plain = raw.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  return plain ? plain.slice(0, 160) : fallback;
+}
+
 export async function fetchTripSeo(
-  id: string,
+  slugOrId: string,
   locale?: string
 ): Promise<DetailSeoData | null> {
+  const id = parseNumericIdFromSlug(slugOrId);
+  if (!id) return null;
+
   const data = await fetchJsonForSeo<{
     name?: string;
     description?: string;
     mainImageUrl?: string;
     images?: Array<{ imageUrl?: string }>;
-  }>(`/api/Trips/${encodeURIComponent(id)}`, locale);
+  }>(`/api/Trips/${id}`, locale);
 
   if (!data?.name) return null;
   return {
     title: data.name,
-    description:
-      data.description?.trim().slice(0, 160) ||
-      ROUTE_SEO_COPY.trips[resolveSupportedLocale(locale)].description,
+    description: cleanSeoDescription(
+      data.description,
+      ROUTE_SEO_COPY.trips[resolveSupportedLocale(locale)].description
+    ),
     image: data.mainImageUrl || data.images?.[0]?.imageUrl,
   };
 }
 
 export async function fetchBlogSeo(
-  id: string,
+  slugOrId: string,
   locale?: string
 ): Promise<DetailSeoData | null> {
+  const id = parseNumericIdFromSlug(slugOrId);
+  if (!id) return null;
+
   const data = await fetchJsonForSeo<{
     title?: string;
     shortDescription?: string;
     description?: string;
+    content?: string;
     imageUrl?: string;
-  }>(`/api/Blogs/${encodeURIComponent(id)}`, locale);
+  }>(`/api/Blogs/${id}`, locale);
 
   if (!data?.title) return null;
   return {
     title: data.title,
-    description:
-      (data.shortDescription || data.description || "").trim().slice(0, 160) ||
-      ROUTE_SEO_COPY.blog[resolveSupportedLocale(locale)].description,
+    description: cleanSeoDescription(
+      data.shortDescription || data.description || data.content,
+      ROUTE_SEO_COPY.blog[resolveSupportedLocale(locale)].description
+    ),
     image: data.imageUrl,
   };
 }
 
 export async function fetchHotelSeo(
-  id: string,
+  slugOrId: string,
   locale?: string
 ): Promise<DetailSeoData | null> {
+  const id = parseNumericIdFromSlug(slugOrId);
+  if (!id) return null;
+
   const language = localeToBackendLanguage(locale).toLowerCase();
   const data = await fetchJsonForSeo<{
     name?: string;
     description?: string;
     mainImageUrl?: string;
     images?: Array<{ imageUrl?: string }>;
-  }>(`/api/Hotels/${encodeURIComponent(id)}?language=${language}`, locale);
+  }>(`/api/Hotels/${id}?language=${language}`, locale);
 
   if (!data?.name) return null;
   return {
     title: data.name,
-    description:
-      data.description?.trim().slice(0, 160) ||
-      ROUTE_SEO_COPY.accommodation[resolveSupportedLocale(locale)].description,
+    description: cleanSeoDescription(
+      data.description,
+      ROUTE_SEO_COPY.accommodation[resolveSupportedLocale(locale)].description
+    ),
     image: data.mainImageUrl || data.images?.[0]?.imageUrl,
   };
 }
 
 export async function fetchDivingCourseSeo(
-  id: string,
+  slugOrId: string,
   locale?: string
 ): Promise<DetailSeoData | null> {
+  const id = parseUuidFromSlug(slugOrId);
+  if (!id) return null;
+
   const data = await fetchJsonForSeo<{
     name?: string;
     title?: string;
     description?: string;
     mainImageUrl?: string;
     imageUrl?: string;
+    images?: Array<{ imageUrl?: string; url?: string }>;
   }>(`/api/DivingCourses/${encodeURIComponent(id)}`, locale);
 
   const title = data?.name || data?.title;
   if (!title) return null;
   return {
     title,
-    description:
-      data?.description?.trim().slice(0, 160) ||
-      ROUTE_SEO_COPY["diving-courses"][resolveSupportedLocale(locale)].description,
-    image: data?.mainImageUrl || data?.imageUrl,
+    description: cleanSeoDescription(
+      data?.description,
+      ROUTE_SEO_COPY["diving-courses"][resolveSupportedLocale(locale)].description
+    ),
+    image:
+      data?.mainImageUrl ||
+      data?.imageUrl ||
+      data?.images?.[0]?.imageUrl ||
+      data?.images?.[0]?.url,
   };
 }

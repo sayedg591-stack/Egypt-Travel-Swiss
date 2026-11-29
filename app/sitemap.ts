@@ -2,6 +2,12 @@ import type { MetadataRoute } from "next";
 import { API_BASE_URL } from "@/clientApi/apiConfig";
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from "@/features/i18n/i18nConfig";
 import { SITE_URL } from "@/shared/utils/seo";
+import {
+  buildAccommodationDetailsPath,
+  buildBlogDetailsPath,
+  buildDivingCourseDetailsPath,
+  buildTripDetailsPath,
+} from "@/shared/utils/slugify";
 
 export const revalidate = 3600;
 
@@ -30,7 +36,15 @@ function buildAlternates(pathSuffix: string) {
   return { languages };
 }
 
-async function fetchIds(endpoint: string, nestedDataArray = false): Promise<string[]> {
+interface SitemapItemRecord {
+  id: string;
+  label: string;
+}
+
+async function fetchItems(
+  endpoint: string,
+  nestedDataArray = false
+): Promise<SitemapItemRecord[]> {
   try {
     const res = await fetch(`${API_BASE_URL}${endpoint}`, {
       next: { revalidate: 3600 },
@@ -41,10 +55,11 @@ async function fetchIds(endpoint: string, nestedDataArray = false): Promise<stri
     const raw = nestedDataArray ? json?.data?.data : (json?.data ?? json?.Data);
     if (!Array.isArray(raw)) return [];
     return raw
-      .map((item: { id?: string | number }) =>
-        item?.id !== undefined && item?.id !== null ? String(item.id) : ""
-      )
-      .filter(Boolean);
+      .map((item: { id?: string | number; name?: string; title?: string }) => ({
+        id: item?.id !== undefined && item?.id !== null ? String(item.id) : "",
+        label: String(item?.name || item?.title || ""),
+      }))
+      .filter((item) => Boolean(item.id));
   } catch {
     return [];
   }
@@ -67,27 +82,48 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
-  const [tripIds, blogIds, hotelIds, divingCourseIds] = await Promise.all([
-    fetchIds("/api/Trips?PageNumber=1&PageSize=100"),
-    fetchIds("/api/Blogs?PageNumber=1&PageSize=100"),
-    fetchIds("/api/Hotels?PageNumber=1&PageSize=100"),
-    fetchIds("/api/DivingCourses?pageNumber=1&pageSize=100", true),
+  const [tripItems, blogItems, hotelItems, divingCourseItems] = await Promise.all([
+    fetchItems("/api/Trips?PageNumber=1&PageSize=100"),
+    fetchItems("/api/Blogs?PageNumber=1&PageSize=100"),
+    fetchItems("/api/Hotels?PageNumber=1&PageSize=100"),
+    fetchItems("/api/DivingCourses?pageNumber=1&pageSize=100", true),
   ]);
 
   const dynamicGroups = [
-    { prefix: "/trips/", ids: tripIds, priority: 0.8 },
-    { prefix: "/blog/", ids: blogIds, priority: 0.75 },
-    { prefix: "/accommodation/", ids: hotelIds, priority: 0.75 },
-    { prefix: "/diving-courses/", ids: divingCourseIds, priority: 0.75 },
+    {
+      items: tripItems,
+      priority: 0.8,
+      buildPath: (locale: string, item: SitemapItemRecord) =>
+        buildTripDetailsPath(locale, item.id, item.label),
+    },
+    {
+      items: blogItems,
+      priority: 0.75,
+      buildPath: (locale: string, item: SitemapItemRecord) =>
+        buildBlogDetailsPath(locale, item.id, item.label),
+    },
+    {
+      items: hotelItems,
+      priority: 0.75,
+      buildPath: (locale: string, item: SitemapItemRecord) =>
+        buildAccommodationDetailsPath(locale, item.id, item.label),
+    },
+    {
+      items: divingCourseItems,
+      priority: 0.75,
+      buildPath: (locale: string, item: SitemapItemRecord) =>
+        buildDivingCourseDetailsPath(locale, item.id, item.label),
+    },
   ];
 
   for (const group of dynamicGroups) {
-    for (const id of group.ids) {
-      const pathSuffix = `${group.prefix}${encodeURIComponent(id)}`;
+    for (const item of group.items) {
+      const enFullPath = group.buildPath(DEFAULT_LOCALE, item);
+      const pathSuffix = enFullPath.replace(new RegExp(`^/${DEFAULT_LOCALE}`), "");
       const alternates = buildAlternates(pathSuffix);
       for (const locale of SUPPORTED_LOCALES) {
         entries.push({
-          url: `${SITE_URL}/${locale}${pathSuffix}`,
+          url: `${SITE_URL}${group.buildPath(locale, item)}`,
           lastModified: now,
           changeFrequency: "weekly",
           priority: group.priority,
