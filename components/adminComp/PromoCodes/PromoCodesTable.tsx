@@ -4,7 +4,7 @@ import { useState } from "react";
 import { FiCheck, FiCompass, FiCopy, FiTag, FiUsers } from "react-icons/fi";
 import { PromoCodeItem } from "@/models/promoCode";
 
-interface PromoCodesTableProps {
+interface PromoCodesTableProps {   
   items: PromoCodeItem[];
   isLoading: boolean;
 }
